@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FİLOTAKİP — Acıpayam Belediyesi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --bg:#f0f4f9;
+  --sur:#ffffff;
+  --sur2:#f5f7fb;
+  --sur3:#eaeff7;
+  --brd:#d0daea;
+  --brd2:#b8c9df;
+  --acc:#1a4fa0;
+  --acc2:#1565c0;
+  --acc-g:rgba(26,79,160,.08);
+  --grn:#1a7a4a;
+  --grn-b:rgba(26,122,74,.08);
+  --red:#c0392b;
+  --red-b:rgba(192,57,43,.08);
+  --org:#b85c00;
+  --org-b:rgba(184,92,0,.08);
+  --ylw:#7a6000;
+  --ylw-b:rgba(122,96,0,.08);
+  --txt:#1a2535;
+  --txt2:#4a6080;
+  --txt3:#8099b8;
+  --r:8px;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Syne',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+  font-size:14px;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% -10%, rgba(26,79,160,.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(21,101,192,.03) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--sur2)}
+::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+
+/* ── LOGIN ── */
+#loginScreen{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e8f0fa 0%,#f0f4f9 100%);
+  z-index:1000;
+  padding:20px;
+}
+
+.login-box{
+  background:#ffffff;
+  border:1px solid var(--brd2);
+  border-radius:16px;
+  padding:48px 40px;
+  width:100%;max-width:420px;
+  box-shadow:0 8px 40px rgba(26,79,160,.12),0 0 0 1px rgba(26,79,160,.08);
+  position:relative;overflow:hidden;
+}
+
+.login-box::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+}
+
+.login-logo{
+  font-family:var(--font-display);
+  font-size:48px;letter-spacing:4px;
+  color:var(--acc);
+  text-align:center;margin-bottom:2px;
+}
+
+.login-sub{
+  text-align:center;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--txt3);
+  font-family:var(--font-mono);margin-bottom:36px;
+}
+
+.login-inp{
+  width:100%;background:var(--sur2);
+  border:1px solid var(--brd);border-radius:10px;
+  padding:13px 16px;color:var(--txt);
+  font-size:14px;font-family:var(--font-body);
+  outline:none;transition:all .2s;margin-bottom:10px;
+}
+
+.login-inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-g)}
+.login-inp::placeholder{color:var(--txt3)}
+
+.login-btn{
+  width:100%;background:linear-gradient(135deg,var(--acc),#1458e8);
+  color:#fff;border:none;border-radius:10px;
+  padding:14px;font-size:15px;font-weight:700;
+  cursor:pointer;font-family:var(--font-body);
+  transition:all .2s;margin-top:4px;
+  box-shadow:0 4px 20px rgba(29,106,255,.4);
+}
+
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(29,106,255,.5)}
+.login-err{color:var(--red);font-size:12px;text-align:center;padding:8px;background:var(--red-b);border-radius:7px;margin-bottom:10px}
+
+.login-hint{
+  margin-top:20px;padding:14px;
+  background:var(--acc-g);border:1px solid rgba(29,106,255,.2);
+  border-radius:10px;font-size:12px;color:var(--txt2);line-height:1.8;
+}
+
+/* ── APP LAYOUT ── */
+#app{display:flex;min-height:100vh;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:230px;min-width:230px;
+  background:#1a3a6e;
+  border-right:none;
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:100;transition:transform .3s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+  box-shadow:2px 0 12px rgba(26,58,110,.15);
+}
+
+.sidebar::after{
+  content:'';
+  position:absolute;top:0;right:0;bottom:0;width:1px;
+  background:rgba(255,255,255,.08);
+}
+
+.sidebar-top{
+  padding:22px 18px 18px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(135deg,#1a3a6e,#1a4fa0);
+}
+
+.logo-mark{
+  font-family:var(--font-display);
+  font-size:28px;letter-spacing:3px;
+  color:#ffffff;
+  line-height:1;
+}
+
+.logo-sub{
+  font-family:var(--font-mono);
+  font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:3px;
+}
+
+.sidebar-nav{flex:1;padding:14px 10px;overflow-y:auto}
+
+.nav-group-label{
+  font-family:var(--font-mono);
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);padding:0 8px;margin:14px 0 6px;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px;border-radius:7px;
+  cursor:pointer;color:rgba(255,255,255,.65);font-size:13px;font-weight:500;
+  transition:all .15s;margin-bottom:1px;
+  border:1px solid transparent;user-select:none;
+  position:relative;
+}
+
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.nav-item.active{
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  border-color:rgba(255,255,255,.2);
+}
+
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;
+  transform:translateY(-50%);
+  width:3px;height:18px;background:#ffffff;
+  border-radius:0 3px 3px 0;
+}
+
+.nav-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+
+.nav-badge{
+  margin-left:auto;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;font-family:var(--font-mono);
+  padding:2px 6px;border-radius:10px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+.sidebar-foot{
+  padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);
+  font-size:11px;color:rgba(255,255,255,.45);font-family:var(--font-mono);
+}
+
+.role-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:5px;font-size:9px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-top:6px;
+}
+
+.chip-admin{background:rgba(245,197,24,.25);color:#f5d060;border:1px solid rgba(245,197,24,.4)}
+.chip-viewer{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2)}
+
+.logout-btn{
+  margin-top:10px;font-size:11px;color:rgba(255,120,120,.8);
+  cursor:pointer;display:flex;align-items:center;gap:5px;
+  transition:opacity .15s;
+}
+.logout-btn:hover{opacity:.7}
+
+/* ── SIDEBAR OVERLAY (mobile) ── */
+.sidebar-ov{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.4);z-index:99;
+}
+
+/* ── MAIN ── */
+.main{
+  margin-left:230px;flex:1;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:#ffffff;
+  border-bottom:1px solid var(--brd);
+  padding:12px 22px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 1px 6px rgba(26,79,160,.07);
+}
+
+.hamburger{
+  display:none;width:34px;height:34px;
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:7px;cursor:pointer;align-items:center;
+  justify-content:center;font-size:17px;color:var(--txt2);flex-shrink:0;
+}
+
+.topbar-title{
+  font-family:var(--font-display);
+  font-size:20px;letter-spacing:2px;flex:1;color:var(--acc);
+}
+
+.topbar-actions{display:flex;gap:8px;align-items:center}
+
+/* ── CONTENT ── */
+.content{padding:20px;flex:1}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  border:none;transition:all .2s;
+  font-family:var(--font-body);white-space:nowrap;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--acc),#1458e8);
+  color:#fff;box-shadow:0 2px 12px rgba(29,106,255,.35);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(29,106,255,.5)}
+
+.btn-sec{
+  background:var(--sur2);color:var(--txt2);
+  border:1px solid var(--brd2);
+}
+.btn-sec:hover{background:var(--sur3);color:var(--txt)}
+
+.btn-danger{background:var(--red-b);color:var(--red);border:1px solid rgba(246,61,104,.3)}
+.btn-danger:hover{background:var(--red);color:#fff}
+
+.btn-sm{padding:5px 11px;font-size:11px;gap:5px}
+
+/* ── STATS ── */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;margin-bottom:22px;
+}
+
+.stat-card{
+  background:var(--sur);border:1px solid var(--brd);
+  border-radius:var(--r);padding:16px 18px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s;cursor:default;
+}
+
+.stat-card:hover{transform:translateY(-2px);border-color:var(--brd2)}
+
+.stat-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  opacity:.4;
+}
+
+.sc-blue::after{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.sc-green::after{background:var(--grn)}
+.sc-red::after{background:var(--red)}
+.sc-orange::after{background:var(--org)}
+.sc-yellow::after{background:var(--ylw)}
+
+.stat-icon{font-size:22px;margin-bottom:8px}
+.stat-val{
+  font-family:var(--font-display);
+  font-size:36px;letter-spacing:1px;line-height:1;
+}
+
+.sv-blue{color:var(--acc2)}
+.sv-green{color:var(--grn)}
+.sv-red{color:var(--red)}
+.sv-orange{color:var(--org)}
+.sv-yellow{color:var(--ylw)}
+
+.stat-lbl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.12em;margin-top:3px;font-family:var(--font-mono)}
+.stat-sub{font-size:11px;color:var(--txt2);margin-top:5px}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-title{
+  font-family:var(--font-display);
+  font-size:17px;letter-spacing:1.5px;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ── TABLE ── */
+.table-wrap{
+  background:var(--sur);border:1px solid var(--brd);
+  border-radius:var(--r);overflow:hidden;
+}
+
+.table-toolbar{
+  padding:12px 16px;border-bottom:1px solid var(--brd);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+
+.search-box{
+  flex:1;min-width:180px;
+  display:flex;align-items:center;gap:8px;
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:8px;padding:0 12px;transition:border-color .2s;
+}
+
+.search-box:focus-within{border-color:var(--acc)}
+.search-box input{
+  background:none;border:none;outline:none;
+  color:var(--txt);font-family:var(--font-body);
+  font-size:13px;padding:9px 0;width:100%;
+}
+.search-box input::placeholder{color:var(--txt3)}
+
+.fsel{
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:8px;padding:9px 12px;
+  color:var(--txt2);font-size:12px;font-family:var(--font-body);
+  outline:none;cursor:pointer;transition:border-color .2s;
+}
+.fsel:focus{border-color:var(--acc)}
+
+.tbl-scroll{overflow-x:auto}
+
+table{width:100%;border-collapse:collapse}
+
+thead th{
+  background:var(--sur2);
+  padding:10px 14px;text-align:left;
+  font-family:var(--font-mono);
+  font-size:9px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--txt3);
+  border-bottom:1px solid var(--brd);
+  white-space:nowrap;cursor:pointer;user-select:none;
+}
+thead th:hover{color:var(--txt2)}
+
+tbody tr{
+  border-bottom:1px solid rgba(255,255,255,.03);
+  transition:background .12s;cursor:pointer;
+}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--sur2)}
+
+td{
+  padding:11px 14px;font-size:13px;
+  color:var(--txt);white-space:nowrap;vertical-align:middle;
+}
+
+.plaka-tag{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  background:var(--sur2);border:1px solid var(--brd2);
+  padding:3px 9px;border-radius:5px;letter-spacing:.08em;
+  color:var(--txt);
+}
+
+/* ── BADGES ── */
+.badge{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:5px;
+  font-family:var(--font-mono);letter-spacing:.05em;
+  white-space:nowrap;
+}
+
+.b-green{background:var(--grn-b);color:var(--grn);border:1px solid rgba(22,199,132,.25)}
+.b-red{background:var(--red-b);color:var(--red);border:1px solid rgba(246,61,104,.25)}
+.b-orange{background:var(--org-b);color:var(--org);border:1px solid rgba(255,140,66,.25)}
+.b-yellow{background:var(--ylw-b);color:var(--ylw);border:1px solid rgba(245,197,24,.25)}
+.b-blue{background:var(--acc-g);color:var(--acc2);border:1px solid rgba(29,106,255,.25)}
+.b-gray{background:var(--sur2);color:var(--txt3);border:1px solid var(--brd)}
+
+.status-dot{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--grn);box-shadow:0 0 5px var(--grn)}
+.dot-red{background:var(--red);box-shadow:0 0 5px var(--red)}
+.dot-orange{background:var(--org);box-shadow:0 0 5px var(--org)}
+.dot-gray{background:var(--txt3)}
+
+/* ── ALERTS ── */
+.alert-list{display:flex;flex-direction:column;gap:6px}
+
+.alert-item{
+  background:var(--sur);border:1px solid var(--brd);
+  border-radius:8px;padding:12px 15px;
+  display:flex;align-items:center;gap:12px;
+  transition:all .15s;
+}
+
+.alert-item:hover{border-color:var(--brd2)}
+.alert-danger{border-left:3px solid var(--red);background:linear-gradient(90deg,rgba(246,61,104,.05),var(--sur))}
+.alert-warning{border-left:3px solid var(--org);background:linear-gradient(90deg,rgba(255,140,66,.05),var(--sur))}
+.alert-info{border-left:3px solid var(--ylw);background:linear-gradient(90deg,rgba(245,197,24,.05),var(--sur))}
+
+.alert-icon{font-size:17px;flex-shrink:0}
+.alert-content{flex:1}
+.alert-title{font-size:13px;font-weight:600}
+.alert-desc{font-size:11px;color:var(--txt2);margin-top:2px;font-family:var(--font-mono)}
+
+/* ── MODAL ── */
+.modal-ov{
+  position:fixed;inset:0;
+  background:rgba(26,58,110,.4);
+  backdrop-filter:blur(5px);
+  z-index:500;display:flex;
+  align-items:center;justify-content:center;
+  padding:16px;opacity:0;pointer-events:none;
+  transition:opacity .22s;
+}
+
+.modal-ov.open{opacity:1;pointer-events:all}
+
+.modal{
+  background:#ffffff;
+  border:1px solid var(--brd2);
+  border-radius:12px;width:100%;max-width:680px;
+  max-height:92vh;overflow-y:auto;
+  transform:translateY(18px) scale(.98);
+  transition:transform .22s;
+  box-shadow:0 16px 60px rgba(26,58,110,.2);
+  position:relative;
+}
+
+.modal-ov.open .modal{transform:none}
+.modal.sm{max-width:440px}
+
+.modal-hdr{
+  padding:20px 24px 16px;
+  border-bottom:1px solid var(--brd);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:#fff;z-index:5;
+}
+
+.modal-title{
+  font-family:var(--font-display);
+  font-size:19px;letter-spacing:1.5px;color:var(--acc);
+}
+
+.modal-close{
+  width:30px;height:30px;border-radius:7px;
+  background:var(--sur2);border:1px solid var(--brd);
+  color:var(--txt2);cursor:pointer;display:flex;
+  align-items:center;justify-content:center;
+  font-size:17px;transition:all .15s;
+}
+.modal-close:hover{background:var(--red-b);color:var(--red);border-color:rgba(192,57,43,.3)}
+
+.modal-body{padding:20px 24px}
+.modal-foot{padding:14px 24px 20px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--brd)}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;gap:3px;margin-bottom:18px;
+  background:var(--sur2);padding:4px;
+  border-radius:9px;border:1px solid var(--brd);
+}
+
+.tab-btn{
+  flex:1;padding:8px;border-radius:6px;border:none;
+  background:transparent;color:var(--txt2);
+  font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .15s;font-family:var(--font-body);
+}
+.tab-btn.active{background:var(--sur3);color:var(--txt);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+
+label{
+  font-family:var(--font-mono);
+  font-size:9px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);
+}
+
+input,select,textarea{
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:8px;padding:10px 13px;
+  color:var(--txt);font-size:13px;font-family:var(--font-body);
+  outline:none;transition:border-color .2s,box-shadow .2s;width:100%;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-g)
+}
+textarea{resize:vertical;min-height:70px}
+
+select option{background:var(--sur2)}
+
+.form-sec{
+  font-family:var(--font-mono);
+  font-size:9px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--acc2);
+  margin:14px 0 8px;padding-bottom:6px;
+  border-bottom:1px solid rgba(29,106,255,.2);
+  grid-column:1/-1;
+}
+
+/* ── DETAIL GRID ── */
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.detail-field{
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:8px;padding:11px 13px;
+}
+.detail-lbl{
+  font-family:var(--font-mono);font-size:9px;
+  color:var(--txt3);text-transform:uppercase;
+  letter-spacing:.12em;margin-bottom:3px;
+}
+.detail-val{font-size:13px;font-weight:500;color:var(--txt);word-break:break-all}
+.detail-val.big{font-family:var(--font-mono);font-size:16px;font-weight:700;letter-spacing:.1em}
+
+/* ── HISTORY ITEMS ── */
+.hist-item{
+  background:var(--sur2);border:1px solid var(--brd);
+  border-radius:8px;padding:12px 14px;
+  margin-bottom:7px;display:flex;gap:10px;
+}
+.hist-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.hist-body{flex:1}
+.hist-title{font-size:13px;font-weight:600}
+.hist-meta{font-family:var(--font-mono);font-size:10px;color:var(--txt2);margin-top:2px}
+.hist-desc{font-size:12px;color:var(--txt2);margin-top:4px}
+.hist-cost{color:var(--org);font-weight:700;font-size:12px;flex-shrink:0;align-self:flex-start}
+
+.confirm-ov{
+  position:fixed;inset:0;background:rgba(26,58,110,.4);
+  backdrop-filter:blur(4px);z-index:600;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.confirm-ov.open{opacity:1;pointer-events:all}
+
+.confirm-box{
+  background:#fff;border:1px solid var(--brd2);
+  border-radius:12px;padding:28px;max-width:360px;width:100%;
+  box-shadow:0 8px 40px rgba(26,58,110,.2);text-align:center;
+}
+.confirm-icon{font-size:36px;margin-bottom:12px}
+.confirm-title{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--txt)}
+.confirm-desc{font-size:13px;color:var(--txt2);margin-bottom:22px;line-height:1.6}
+.confirm-btns{display:flex;gap:10px}
+.confirm-btns .btn{flex:1;justify-content:center}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:20px;right:20px;
+  background:#fff;border:1px solid var(--brd2);
+  border-radius:10px;padding:12px 16px;
+  font-size:13px;font-weight:500;z-index:1000;
+  transform:translateY(20px);opacity:0;
+  transition:all .25s;box-shadow:0 4px 20px rgba(26,58,110,.15);
+  display:flex;align-items:center;gap:9px;
+  max-width:300px;
+}
+.toast.show{transform:none;opacity:1}
+.toast-success{border-left:3px solid var(--grn)}
+.toast-error{border-left:3px solid var(--red)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:50px 20px;color:var(--txt3)}
+.empty-icon{font-size:44px;margin-bottom:12px}
+.empty-title{font-size:14px;font-weight:600;color:var(--txt2);margin-bottom:4px}
+
+/* ── OFFLINE BANNER ── */
+.offline-banner{
+  background:linear-gradient(90deg,rgba(245,197,24,.08),rgba(255,140,66,.05));
+  border:1px solid rgba(245,197,24,.25);
+  border-radius:9px;padding:12px 16px;
+  margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  font-size:12px;
+}
+.offline-banner strong{color:var(--ylw)}
+
+/* ── DB STATUS ── */
+.db-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  display:inline-block;margin-right:5px;
+}
+
+/* ── VIZE PAGE ── */
+.vize-table td{font-size:12px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:none}
+  .sidebar-ov{display:block}
+  .main{margin-left:0}
+  .hamburger{display:flex}
+  .content{padding:12px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .form-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  table{font-size:12px}
+  td,thead th{padding:9px 10px}
+  .modal{border-radius:12px}
+  .modal-body{padding:15px 16px}
+  .modal-hdr{padding:14px 16px 12px}
+  .modal-foot{padding:12px 16px 16px}
+  .hide-mob{display:none}
+}
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:7px}
+  .stat-val{font-size:30px}
+  .table-toolbar{gap:6px}
+}
+
+/* ── CHART BOX ── */
+.chart-box{
+  background:var(--sur);
+  border:1px solid var(--brd);
+  border-radius:var(--r);
+  padding:16px 18px;
+}
+.chart-title{
+  font-family:var(--font-mono);
+  font-size:10px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--txt2);margin-bottom:12px;
+}
+@media(max-width:900px){
+  .chart-row-3{grid-template-columns:1fr 1fr !important}
+}
+@media(max-width:600px){
+  .chart-row-3{grid-template-columns:1fr !important}
+  .chart-row-2{grid-template-columns:1fr !important}
+}
+.loading{
+  display:flex;align-items:center;justify-content:center;
+  height:200px;color:var(--txt3);gap:10px;font-size:13px;
+}
+.spinner{
+  width:18px;height:18px;border:2px solid var(--brd2);
+  border-top-color:var(--acc);border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── ARIZA FORM STATUS COLORS ── */
+.priority-kritik{color:var(--red)}
+.priority-yüksek{color:var(--org)}
+.priority-orta{color:var(--ylw)}
+.priority-düşük{color:var(--grn)}
+/* ── PRINT ── */
+@media print {
+  .sidebar,.topbar,#dlMenu,.btn,.modal-ov,.confirm-ov,.toast{display:none!important}
+  .main{margin-left:0!important}
+  body{background:white!important;color:black!important;font-size:11px}
+  .chart-box{border:1px solid #ccc!important;background:white!important;page-break-inside:avoid}
+  .table-wrap{border:1px solid #ccc!important;page-break-inside:avoid}
+  .stat-card{border:1px solid #ccc!important;background:#f9f9f9!important}
+  .content{padding:8px!important}
+  thead th{background:#1A4FA0!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stat-val{color:#1A4FA0!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">FİLOTAKİP</div>
+    <div class="login-sub">Acıpayam Belediyesi · Araç Yönetim Sistemi</div>
+    <div id="loginErr" class="login-err" style="display:none"></div>
+    <input class="login-inp" type="password" id="loginPw" placeholder="Şifrenizi girin..." autocomplete="off" />
+    <button class="login-btn" onclick="doLogin()">Giriş Yap →</button>
+    <div class="login-hint">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);margin-bottom:6px">Hesap Tipleri</div>
+      👑 <strong style="color:var(--txt)">Admin</strong> — Tam yetki · Şifre: <code style="color:var(--acc2);background:var(--acc-g);padding:1px 5px;border-radius:3px">acipayam2024</code><br>
+      👁 <strong style="color:var(--txt)">İzleyici</strong> — Salt okunur · Şifre: <code style="color:var(--acc2);background:var(--acc-g);padding:1px 5px;border-radius:3px">filo2024</code>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <!-- Sidebar overlay -->
+  <div class="sidebar-ov" id="sidebarOv" onclick="toggleSidebar(false)"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="goPage('dashboard')" title="Ana Sayfaya Dön">
+        <!-- Belediye Amblem SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19" cy="19" r="18" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <!-- Bina gövdesi -->
+          <rect x="11" y="18" width="16" height="12" fill="rgba(255,255,255,0.85)" rx="1"/>
+          <!-- Çatı üçgen -->
+          <polygon points="9,18 19,8 29,18" fill="white"/>
+          <!-- Kapı -->
+          <rect x="16" y="23" width="6" height="7" fill="#1a3a6e" rx="1"/>
+          <!-- Sol pencere -->
+          <rect x="12" y="20" width="3" height="3" fill="#1a3a6e" rx="0.5"/>
+          <!-- Sağ pencere -->
+          <rect x="23" y="20" width="3" height="3" fill="#1a3a6e" rx="0.5"/>
+          <!-- Bayrak direği -->
+          <line x1="19" y1="8" x2="19" y2="4" stroke="white" stroke-width="1.2"/>
+          <rect x="19" y="4" width="5" height="3" fill="#c0392b" rx="0.3"/>
+        </svg>
+        <div>
+          <div class="logo-mark">FİLOTAKİP</div>
+          <div class="logo-sub">Acıpayam Belediyesi</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Ana Menü</div>
+      <div class="nav-item active" data-page="dashboard" onclick="goPage('dashboard')">
+        <span class="nav-icon">📊</span><span>Genel Durum</span>
+      </div>
+      <div class="nav-item" data-page="araclar" onclick="goPage('araclar')">
+        <span class="nav-icon">🚗</span><span>Araçlar</span>
+      </div>
+      <div class="nav-group-label">Takip</div>
+      <div class="nav-item" data-page="vize" onclick="goPage('vize')">
+        <span class="nav-icon">📋</span><span>Vize & Muayene</span>
+        <span class="nav-badge" id="vizeBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-page="ariza" onclick="goPage('ariza')">
+        <span class="nav-icon">🔧</span><span>Arıza Kayıtları</span>
+        <span class="nav-badge" id="arizaBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-page="bakim" onclick="goPage('bakim')">
+        <span class="nav-icon">🛠️</span><span>Bakım & Servis</span>
+      </div>
+      <div class="nav-group-label">Raporlama</div>
+      <div class="nav-item" data-page="masraf" onclick="goPage('masraf')">
+        <span class="nav-icon">💰</span><span>Masraf Raporu</span>
+      </div>
+      <div class="nav-item" data-page="rapor" onclick="goPage('rapor')">
+        <span class="nav-icon">📈</span><span>Özet & Analiz</span>
+      </div>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="aracCount" style="margin-bottom:3px">— araç kayıtlı</div>
+      <div id="dbStatus"><span class="db-dot dot-gray" id="dbDot"></span><span id="dbLabel">Bağlantı kontrol ediliyor...</span></div>
+      <div id="roleChip"></div>
+      <div class="logout-btn" onclick="doLogout()">🚪 Çıkış Yap</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="hamburger" onclick="toggleSidebar(true)">☰</div>
+      <div class="topbar-title" id="topbarTitle">DASHBOARD</div>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </header>
+    <div class="content" id="content">
+      <div class="loading"><div class="spinner"></div> Yükleniyor...</div>
+    </div>
+  </main>
+</div>
+
+<!-- MODALS -->
+<div class="modal-ov" id="modalOv" onclick="handleModalOvClick(event)">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm-ov" id="confirmOv">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirmIcon">⚠️</div>
+    <div class="confirm-title" id="confirmTitle"></div>
+    <div class="confirm-desc" id="confirmDesc"></div>
+    <div class="confirm-btns">
+      <button class="btn btn-sec" onclick="closeConfirm()">İptal</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Evet, Sil</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════
+const ADMIN_PW = 'acipayam2024';
+const VIEWER_PW = 'filo2024';
+
+// ── API MODU ALTYAPISI ──
+// Eğer sunucu üzerinden çalışıyorsa API moduna geç, yoksa localStorage kullan
+const API_MODE = window.location.protocol !== 'file:' && window.location.hostname !== '';
+const API_BASE = API_MODE ? '/api' : null;
+let API_TOKEN = localStorage.getItem('ft_api_token') || null;
+
+async function apiCall(method, path, body = null) {
+  if (!API_MODE) return null;
+  const opts = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(API_TOKEN ? { 'Authorization': `Bearer ${API_TOKEN}` } : {})
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  };
+  const res = await fetch(API_BASE + path, opts);
+  if (res.status === 401) { doLogout(); return null; }
+  if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'API hatası'); }
+  return res.json();
+}
+
+async function loadFromAPI() {
+  try {
+    showLoading(true);
+    const [a, m, ar, b] = await Promise.all([
+      apiCall('GET', '/araclar'),
+      apiCall('GET', '/masraflar'),
+      apiCall('GET', '/arizalar'),
+      apiCall('GET', '/bakimlar')
+    ]);
+    if (a) araclar = a;
+    if (m) masraflar = m;
+    if (ar) arizalar = ar;
+    if (b) bakimlar = b;
+    // Tarihleri normalize et
+    araclar.forEach(a => {
+      ['muayene_bas','muayene_bit','vize_bit','sigorta_bit','trafik_bit'].forEach(k => {
+        if (a[k]) a[k] = a[k].split('T')[0];
+      });
+    });
+    arizalar.forEach(ar => { if (ar.tarih) ar.tarih = ar.tarih.split('T')[0]; });
+  } catch(e) {
+    console.error('API yükleme hatası:', e);
+    showToast('Sunucu bağlantı hatası, yerel veriler kullanılıyor', 'error');
+    loadLocal();
+  } finally {
+    showLoading(false);
+  }
+}
+
+function showLoading(show) {
+  let el = document.getElementById('apiLoadingBar');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'apiLoadingBar';
+    el.style.cssText = 'position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1a4fa0,#1565c0);z-index:9999;transition:opacity .3s';
+    document.body.appendChild(el);
+  }
+  el.style.opacity = show ? '1' : '0';
+}
+
+const MUDURLUKLERI = [
+  'FEN İŞLERİ MÜDÜRLÜĞÜ',
+  'TEMİZLİK İŞLERİ MÜDÜRLÜĞÜ',
+  'PARK VE BAHÇELER MÜDÜRLÜĞÜ',
+  'ÖZEL KALEM MÜDÜRLÜĞÜ',
+  'VETERİNER İŞLERİ MÜDÜRLÜĞÜ',
+  'DESTEK HİZMETLERİ MÜDÜRLÜĞÜ',
+  'ZABITA MÜDÜRLÜĞÜ',
+  'EMLAK VE İSTİMLAK MÜDÜRLÜĞÜ',
+  'BASIN YAYIN VE HALKLA İLİŞKİLER',
+  'YAZI İŞLERİ MÜDÜRLÜĞÜ',
+  'MALİ HİZMETLER MÜDÜRLÜĞÜ',
+  'BELEDIYE BAŞKANLIĞI',
+];
+
+// Supabase config (isteğe bağlı - boş bırakılırsa local mod)
+const SUPABASE_URL = '';
+const SUPABASE_KEY = '';
+
+// ═══════════════════════════════════════════════
+// ARAÇ VERİSİ (Excel'den - Tam)
+// ═══════════════════════════════════════════════
+const EXCEL_ARACLAR = [
+  {plaka:"20 KD 200",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Renault",model_yili:"1990",tip:"R-1339-5 VT",sasi_no:"1089524",motor_no:"C1J79R155226",lastik:"175/70R13-82",muayene_bas:"2025-12-15",muayene_bit:"2027-12-15",durum:"Aktif"},
+  {plaka:"20 Y 1453",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Fiat-Linea",model_yili:"2009",tip:"Linea 1.6 Multijet",sasi_no:"NM43230003095580",motor_no:"198A30006174214",lastik:"205/55R16-91",muayene_bas:"2024-10-15",muayene_bit:"2026-10-15",durum:"Aktif"},
+  {plaka:"20 AR 727",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Renault",model_yili:"1985",tip:"R1179",sasi_no:"26296",motor_no:"C1J791R022281",lastik:"175/70/R13-82",muayene_bas:"2026-02-12",muayene_bit:"2028-02-12",durum:"Aktif"},
+  {plaka:"20 ZL 004",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Tofaş-Kartal",model_yili:"2001",tip:"Kartal 1.6 İE",sasi_no:"NM4131B0001321283",motor_no:"131F30166725921",lastik:"185/65/R14-86",muayene_bas:"2025-02-24",muayene_bit:"2027-02-24",durum:"Aktif"},
+  {plaka:"20 KC 009",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Renault",model_yili:"1992",tip:"R1339 5VT",sasi_no:"1139798",motor_no:"C1J79R239355",lastik:"165/80/R13-83",muayene_bas:"2025-02-28",muayene_bit:"2027-03-01",durum:"Aktif"},
+  {plaka:"20 KU 800",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Tofaş-Kartal",model_yili:"2001",tip:"Kartal 1.6 İE",sasi_no:"NM4131B0001319314",motor_no:"6724174",lastik:"185/65/R14-86",muayene_bas:"2025-12-01",muayene_bit:"2027-12-01",durum:"Aktif"},
+  {plaka:"20 KK 908",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Renault",model_yili:"2002",tip:"Megane 1.6 16V",sasi_no:"VT1KA04B535179851",motor_no:"K4MA703R013925",lastik:"185/65/R14-91",muayene_bas:"2024-03-21",muayene_bit:"2026-03-23",durum:"Aktif"},
+  {plaka:"20 KA 001",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Volkswagen",model_yili:"2015",tip:"Passat-3C",sasi_no:"WWWZZZ3CZGE066013",motor_no:"CRL453618",lastik:"245/45/R18-100",muayene_bas:"2024-10-19",muayene_bit:"2026-10-19",durum:"Aktif"},
+  {plaka:"20 KK 105",kategori:"OTOMOBİL",cins:"Otomobil",marka:"Renault",model_yili:"2010",tip:"Fluence Privilege 1.5DCI",sasi_no:"VF1LZBB0642493866",motor_no:"K9KG8D135919",lastik:"225/45/R17-94",muayene_bas:"2025-03-22",muayene_bit:"2027-03-22",durum:"Aktif"},
+  {plaka:"20 AGJ 344",kategori:"KAMYONET",cins:"Kamyonet",marka:"Fiat",model_yili:"2021",tip:"Doblo 263",sasi_no:"ZFA26300006V75242",motor_no:"9311941",lastik:"195/65R16-91",muayene_bas:"2025-04-19",muayene_bit:"2026-04-20",durum:"Aktif"},
+  {plaka:"20 AGJ 342",kategori:"KAMYONET",cins:"Kamyonet",marka:"Fiat",model_yili:"2021",tip:"Doblo 263",sasi_no:"ZFA26300006V75229",motor_no:"9312003",lastik:"195/65R16-91",muayene_bas:"2026-01-08",muayene_bit:"2027-01-08",durum:"Aktif"},
+  {plaka:"20 AGJ 346",kategori:"KAMYONET",cins:"Kamyonet",marka:"Fiat",model_yili:"2021",tip:"Doblo 263",sasi_no:"ZFA26300006V75256",motor_no:"9311973",lastik:"195/65R16-91",muayene_bas:"2026-01-13",muayene_bit:"2027-01-13",durum:"Aktif"},
+  {plaka:"20 AGJ 339",kategori:"KAMYONET",cins:"Kamyonet",marka:"Fiat",model_yili:"2021",tip:"Doblo 263",sasi_no:"ZFA26300006V75197",motor_no:"9311990",lastik:"195/65R16-91",muayene_bas:"2026-01-08",muayene_bit:"2027-01-08",durum:"Aktif"},
+  {plaka:"20 KT 838",kategori:"KAMYONET",cins:"Kamyonet",marka:"Ford",model_yili:"1999",tip:"Ranger 4x4 LX",sasi_no:"WF0DMFE30XW106647",motor_no:"WLAT109688",lastik:"225/75/R16-C109",muayene_bas:"2025-03-24",muayene_bit:"2026-03-24",durum:"Aktif"},
+  {plaka:"20 Y 7449",kategori:"KAMYONET",cins:"Kamyonet",marka:"Ford",model_yili:"2011",tip:"Transit 350M 140PS TDCI",sasi_no:"NM0NXXTTFNBD74757",motor_no:"BD74757",lastik:"215/75/R16-116",muayene_bas:"2025-08-05",muayene_bit:"2026-08-05",durum:"Aktif"},
+  {plaka:"20 Y 3668",kategori:"KAMYONET",cins:"Kamyonet",marka:"Mitsubishi",model_yili:"2011",tip:"L-200",sasi_no:"MMCJNKA40BD030230",motor_no:"4D56UCCT6367",lastik:"225/70/R16-103",muayene_bas:"2026-02-24",muayene_bit:"2027-02-24",durum:"Aktif"},
+  {plaka:"20 KU 552",kategori:"KAMYONET",cins:"Kamyonet",marka:"Hyundai",model_yili:"1995",tip:"H 100 Panel Van",sasi_no:"KMFFD27APSU146711",motor_no:"D4BAR870779",lastik:"195/R14-106",muayene_bas:"2024-12-11",muayene_bit:"2025-12-11",durum:"Pasif"},
+  {plaka:"20 APG 592",kategori:"KAMYONET",cins:"Kamyonet",marka:"Ford",model_yili:"2017",tip:"Transit FMA6",sasi_no:"NM0EXXTTGEHP38147",motor_no:"HP38147",lastik:"",muayene_bas:"2025-05-22",muayene_bit:"2026-05-22",durum:"Aktif"},
+  {plaka:"20 APG 852",kategori:"KAMYONET",cins:"Kamyonet",marka:"Ford",model_yili:"2017",tip:"Transit FMA6",sasi_no:"NM0EXXTTGEHE65308",motor_no:"HE65308",lastik:"",muayene_bas:"2025-03-05",muayene_bit:"2026-03-14",durum:"Aktif"},
+  {plaka:"20 KL106",kategori:"KAMYONET",cins:"Kamyonet",marka:"IVECO",model_yili:"1994",tip:"OTOYOL 65.9",sasi_no:"6507262",motor_no:"230743391",lastik:"8.5/R17.5",muayene_bas:"2026-02-05",muayene_bit:"2027-02-05",durum:"Aktif"},
+  {plaka:"20 KN 675",kategori:"KAMYONET",cins:"Kamyonet",marka:"BMC",model_yili:"1998",tip:"110-08/FHX",sasi_no:"3503308",motor_no:"BT50704197",lastik:"8.5R/17.5",muayene_bas:"2025-04-19",muayene_bit:"2026-04-20",durum:"Aktif"},
+  {plaka:"20 KA 336",kategori:"KAMYONET",cins:"Kamyonet",marka:"IVECO",model_yili:"1992",tip:"IVECO 65-9",sasi_no:"6503648",motor_no:"804005230631081",lastik:"",muayene_bas:"2024-09-24",muayene_bit:"2025-09-24",durum:"Aktif"},
+  {plaka:"20 ADK 953",kategori:"KAMYONET",cins:"Kamyonet",marka:"Renault",model_yili:"",tip:"Et Taşıma",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A- BLD 001",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2010",tip:"4CX-4WS-SM",sasi_no:"JCB 4CXSMH01620745",motor_no:"SF320/40344U03520",lastik:"16.9-28/14",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A- BLD 002",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2011",tip:"4CX-4WS-SM",sasi_no:"JCB 4CXSMJ02011531",motor_no:"SF320/40348U18374",lastik:"16.9-28/14",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A- BLD 003",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2009",tip:"3CXSM-4T",sasi_no:"JCB 3CX4TP91617024",motor_no:"SB320-40338U07626",lastik:"18.4-26*16.0/70-20",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A -BLD 004",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2004",tip:"3CX",sasi_no:"SLP3CXTS4E0948573",motor_no:"RG38086U136817L",lastik:"18.4-26*16.0/70-20",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 005",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2004",tip:"3CX",sasi_no:"JCB3CXTS4E0948561",motor_no:"RG38086U136936L",lastik:"16.0/70-20**18.4-26",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 006",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"JCB",model_yili:"2008",tip:"3CX4T",sasi_no:"JCB3CX4TA81336556",motor_no:"SB320-41U0146908",lastik:"16.0/70-20**18.4-26",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 A - BLD 007",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"HİDROMEK",model_yili:"2010",tip:"102S",sasi_no:"HMK102SSTC35A60647",motor_no:"NM75148U076881U",lastik:"16.09.28",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 008",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"HİDROMEK",model_yili:"2012",tip:"102-S",sasi_no:"HMK102SSTC35A81014",motor_no:"NM75147U1779373W",lastik:"16.09.28",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 A -BLD 009",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"HİDROMEK",model_yili:"2010",tip:"102S",sasi_no:"HMK102STV35A60236",motor_no:"NM75148U064150U",lastik:"16.09.28",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 010",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"HİDROMEK",model_yili:"2000",tip:"101S",sasi_no:"30711",motor_no:"AB50458U972016G",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 011",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"NEW HOLLAND",model_yili:"2010",tip:"B115B-4PS",sasi_no:"N8GH22663",motor_no:"625607",lastik:"16.09.28",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 A - BLD 012",kategori:"İŞ MAKİNESİ",cins:"Kazıcı-Yükleyici",marka:"MASTAŞ",model_yili:"2015",tip:"M544",sasi_no:"M544SR2102821",motor_no:"",lastik:"16.09.28",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 014",kategori:"LODER",cins:"Loader",marka:"CAT950",model_yili:"",tip:"950F",sasi_no:"6LJ00196",motor_no:"",lastik:"23.05.25",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 A - BLD 025",kategori:"LODER",cins:"Loader",marka:"Pİ MAKİNA",model_yili:"2017",tip:"PI 1051 A",sasi_no:"P034405JP17330019",motor_no:"22280966",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 015",kategori:"GRAYDER",cins:"Greyder",marka:"CHAMPİON",model_yili:"1985",tip:"Greyder",sasi_no:"560T.157.7172",motor_no:"A10404",lastik:"14.00-24*13.00-24",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 016",kategori:"GRAYDER",cins:"Greyder",marka:"GR180",model_yili:"2009",tip:"GR180",sasi_no:"G180C0019022",motor_no:"46656177",lastik:"17.05.20",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 021",kategori:"EKSKAVATÖR",cins:"Ekskavatör",marka:"HITACHI",model_yili:"",tip:"EX220",sasi_no:"153-6873",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 A - BLD 017",kategori:"EKSKAVATÖR",cins:"Ekskavatör",marka:"Sumitomo",model_yili:"",tip:"LS-3400FJ",sasi_no:"340EA-2204",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 A - BLD 019",kategori:"SİLİNDİR",cins:"Silindir",marka:"BOMAG",model_yili:"",tip:"BW 138 AD",sasi_no:"101650142485",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 Y 0987",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"2003",tip:"200-26 STD FATİH",sasi_no:"NMC200SDTSK101985",motor_no:"6BTAA50133993",lastik:"315/80R-22.5",muayene_bas:"2025-12-06",muayene_bit:"2026-12-07",durum:"Aktif"},
+  {plaka:"20 KU 902",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"2009",tip:"280.26-SDT FATİH",sasi_no:"NMC280SDTLK603158",motor_no:"C2601050739986",lastik:"315/80R-22.5",muayene_bas:"2026-01-30",muayene_bit:"2027-01-30",durum:"Aktif"},
+  {plaka:"20 Y 4008",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"2012",tip:"PRP 827",sasi_no:"NMC827DDTLK100113",motor_no:"ISBE428557002599",lastik:"315/80R-22.5",muayene_bas:"2025-12-18",muayene_bit:"2026-12-18",durum:"Aktif"},
+  {plaka:"20 KT 230",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"2000",tip:"200-26/SDT FATİH",sasi_no:"NMC200SDTSK101491",motor_no:"6BTAA50130195",lastik:"315/80R-22.5",muayene_bas:"2025-05-23",muayene_bit:"2026-05-23",durum:"Aktif"},
+  {plaka:"20 KK 954",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"1996",tip:"170-25/STT FATİH",sasi_no:"2100353",motor_no:"6BT50120745",lastik:"315/80R-22.5",muayene_bas:"2024-02-19",muayene_bit:"2025-02-19",durum:"Pasif"},
+  {plaka:"20 KN 690",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"1995",tip:"170-25/STT FATİH",sasi_no:"2100075",motor_no:"6BT50117403",lastik:"315/80R-22.5",muayene_bas:"2024-01-12",muayene_bit:"2025-01-13",durum:"Pasif"},
+  {plaka:"20 KZ 078",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"2000",tip:"PRO 620",sasi_no:"EGM3407SASE000019",motor_no:"EGM3407MOT000030",lastik:"315/80R-22.5",muayene_bas:"2025-01-24",muayene_bit:"2026-01-24",durum:"Aktif"},
+  {plaka:"20 KK 126",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"1996",tip:"170-25/STD FATİH",sasi_no:"2100392",motor_no:"6BT50120957",lastik:"11R-22.5",muayene_bas:"2025-03-06",muayene_bit:"2026-03-06",durum:"Aktif"},
+  {plaka:"20 KE 440",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"1996",tip:"200.26-SDT FATİH",sasi_no:"203031",motor_no:"6CT50507198",lastik:"315/80R-22.5",muayene_bas:"2025-04-08",muayene_bit:"2026-04-08",durum:"Aktif"},
+  {plaka:"20 KP 440",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"BMC",model_yili:"1996",tip:"200.26-SDT FATİH",sasi_no:"1200430",motor_no:"6BTAA50120929",lastik:"12R-22.5",muayene_bas:"2025-03-21",muayene_bit:"2026-03-23",durum:"Aktif"},
+  {plaka:"20 KU 668",kategori:"HAFRİYAT KAMYON",cins:"Kamyon",marka:"FORD",model_yili:"2001",tip:"CARGO 2520 D25H",sasi_no:"NM0A08TEDCYY31524",motor_no:"EGM2001MOT000009",lastik:"12R-22.5",muayene_bas:"2024-06-11",muayene_bit:"2025-06-11",durum:"Aktif"},
+  {plaka:"20 KZ 901",kategori:"TIR-LOBET",cins:"Çekici",marka:"BMC",model_yili:"2003",tip:"PRO 832",sasi_no:"NMC832YCXLK100055",motor_no:"C30021519582",lastik:"295/80R-22.5",muayene_bas:"2025-05-22",muayene_bit:"2026-05-22",durum:"Aktif"},
+  {plaka:"20 KH 721",kategori:"TIR-LOBET",cins:"TIR Remork",marka:"",model_yili:"",tip:"TIR Remork",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 EEA 410",kategori:"TIR-LOBET",cins:"TIR Dorse",marka:"",model_yili:"",tip:"TIR Dorse",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 KC 901",kategori:"TIR-LOBET",cins:"Lobet Kamyon",marka:"BMC",model_yili:"1998",tip:"200-26 SDT FATİH",sasi_no:"1201118",motor_no:"6BTAA50126472",lastik:"315/80R-22.5",muayene_bas:"2026-02-28",muayene_bit:"2027-03-01",durum:"Aktif"},
+  {plaka:"20 KR 938",kategori:"TANKER",cins:"Su Tankeri",marka:"FORD",model_yili:"1977",tip:"D 1210",sasi_no:"DJ01SY60498",motor_no:"60498",lastik:"9.00-20",muayene_bas:"2013-04-26",muayene_bit:"2014-04-26",durum:"Aktif"},
+  {plaka:"20 KP 502",kategori:"TANKER",cins:"İtfaiye",marka:"FORD",model_yili:"1996",tip:"CARGO 2014",sasi_no:"SFACCCDJDCTC99915",motor_no:"99915",lastik:"11R-22.5",muayene_bas:"2025-06-12",muayene_bit:"2026-06-12",durum:"Aktif"},
+  {plaka:"20 KD 110",kategori:"TANKER",cins:"İtfaiye",marka:"FORD",model_yili:"1994",tip:"CARGO 2520-6M",sasi_no:"SFACCCDJDCPD93128",motor_no:"93128",lastik:"12R/22.5",muayene_bas:"2025-10-14",muayene_bit:"2026-10-14",durum:"Aktif"},
+  {plaka:"20 KT 064",kategori:"TANKER",cins:"Akaryakıt Tankeri",marka:"FORD",model_yili:"2005",tip:"80.12",sasi_no:"FİAT804025X4984210825X",motor_no:"NMSA858100T006880",lastik:"215/75R17",muayene_bas:"2025-07-18",muayene_bit:"2026-07-18",durum:"Aktif"},
+  {plaka:"20 KN 685",kategori:"TRAKTÖR",cins:"Traktör",marka:"MASSEY",model_yili:"",tip:"Massey Ferguson",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 Y 1458",kategori:"TRAKTÖR",cins:"Traktör",marka:"NEW HOLLAND",model_yili:"2009",tip:"TD 65 D",sasi_no:"HFD065051",motor_no:"TTF803525C939T176230",lastik:"7.50-16",muayene_bas:"2020-12-25",muayene_bit:"2023-12-25",durum:"Aktif"},
+  {plaka:"20 KE 073",kategori:"TRAKTÖR",cins:"Traktör",marka:"FİAT",model_yili:"1991",tip:"60-56",sasi_no:"603701",motor_no:"803505307036491",lastik:"7.50-16",muayene_bas:"2024-04-02",muayene_bit:"2027-04-02",durum:"Aktif"},
+  {plaka:"20 KL 911",kategori:"TRAKTÖR",cins:"Traktör",marka:"TÜMOSAN",model_yili:"1992",tip:"82-80 N",sasi_no:"3600",motor_no:"4D39T1305091893",lastik:"7.50-18",muayene_bas:"2025-03-05",muayene_bit:"2028-03-06",durum:"Aktif"},
+  {plaka:"20 KU 342",kategori:"TRAKTÖR",cins:"Traktör",marka:"BAŞAK",model_yili:"1999",tip:"2073 SH KABİNLİ",sasi_no:"2305",motor_no:"2336",lastik:"16 6 36",muayene_bas:"2022-02-16",muayene_bit:"2025-02-17",durum:"Aktif"},
+  {plaka:"20 KD 034",kategori:"TRAKTÖR",cins:"Traktör",marka:"MASSEY FERGUSON",model_yili:"1993",tip:"Massey Ferguson",sasi_no:"12TU26518467",motor_no:"YD97170T18226Y",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Aktif"},
+  {plaka:"20 KF 059",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"BMC",model_yili:"1998",tip:"110-08 FHX",sasi_no:"3503352",motor_no:"4BT50704240",lastik:"8.5/R17.5",muayene_bas:"2025-04-19",muayene_bit:"2026-04-20",durum:"Pasif"},
+  {plaka:"20 KH 842",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"IVECO",model_yili:"1993",tip:"65.9",sasi_no:"6505249",motor_no:"637674",lastik:"7.5 16C",muayene_bas:"2025-03-14",muayene_bit:"2026-03-14",durum:"Aktif"},
+  {plaka:"20 Y 2225",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"FORD",model_yili:"1990",tip:"CARGO 2014",sasi_no:"SFACCCDJDCLS79260",motor_no:"EGM200MOT000176",lastik:"12R/22.5",muayene_bas:"2025-03-26",muayene_bit:"2026-03-26",durum:"Aktif"},
+  {plaka:"20 KK 827",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"BMC",model_yili:"1993",tip:"110-08/FH",sasi_no:"3501949",motor_no:"4BT50702106",lastik:"215/75R17.5",muayene_bas:"2025-07-31",muayene_bit:"2026-07-31",durum:"Aktif"},
+  {plaka:"20 KH 642",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"IVECO",model_yili:"1993",tip:"65.9",sasi_no:"6505062",motor_no:"FİAT804005230636612",lastik:"7.5 16",muayene_bas:"2025-05-29",muayene_bit:"2026-06-01",durum:"Aktif"},
+  {plaka:"20 KT 642",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"ISUZU",model_yili:"2012",tip:"NPR 8",sasi_no:"NNANRR5NH02000337",motor_no:"978859",lastik:"215/75R17.5",muayene_bas:"2025-07-09",muayene_bit:"2026-07-09",durum:"Aktif"},
+  {plaka:"20 Y 7502",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"FORD",model_yili:"2016",tip:"CKK1",sasi_no:"CKK1",motor_no:"NM0KKXTP6KFJ93390",lastik:"12R/22.5",muayene_bas:"2025-07-19",muayene_bit:"2026-07-20",durum:"Aktif"},
+  {plaka:"20 PV 899",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"IVECO",model_yili:"1996",tip:"65.9",sasi_no:"6509662",motor_no:"804005230843844",lastik:"8.5R 17.5",muayene_bas:"2025-08-20",muayene_bit:"2026-08-20",durum:"Aktif"},
+  {plaka:"20 Y 6340",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"FORD",model_yili:"2015",tip:"CARGO 1826",sasi_no:"NMOKKXTP6KFC95846",motor_no:"FC95846",lastik:"315/80R22.5",muayene_bas:"2025-09-09",muayene_bit:"2026-09-09",durum:"Aktif"},
+  {plaka:"20 KU 329",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"ISUZU",model_yili:"2012",tip:"NPR 8",sasi_no:"NNANRR5NH02000275",motor_no:"975941",lastik:"215/75R17.5",muayene_bas:"2025-10-10",muayene_bit:"2026-10-10",durum:"Aktif"},
+  {plaka:"20 KR 130",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"FORD",model_yili:"1992",tip:"CARGO 2517",sasi_no:"SFACCCDJDCMT83183",motor_no:"83183",lastik:"12R/22.5",muayene_bas:"2026-03-02",muayene_bit:"2027-03-02",durum:"Aktif"},
+  {plaka:"20 ZP 019",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"BMC",model_yili:"2002",tip:"200 26-SDT",sasi_no:"NM0KKXTP6KLB91298",motor_no:"LB91298",lastik:"315/80R 22.5",muayene_bas:"2013-11-18",muayene_bit:"2014-11-18",durum:"Aktif"},
+  {plaka:"20 KK 702",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"BMC",model_yili:"1998",tip:"110 08 FHX",sasi_no:"3503333",motor_no:"4BT50704243",lastik:"7.5-16C",muayene_bas:"2025-03-18",muayene_bit:"2026-03-18",durum:"Aktif"},
+  {plaka:"20 ADV 653",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"FORD",model_yili:"2020",tip:"CKK1",sasi_no:"NM0KKXTP6KLB91298",motor_no:"LB91298",lastik:"12R 22.5",muayene_bas:"2025-06-16",muayene_bit:"2026-06-16",durum:"Aktif"},
+  {plaka:"20 KK 956",kategori:"ÇÖP KAMYONU",cins:"Çöp Kamyonu",marka:"BMC",model_yili:"1993",tip:"110-08/PH",sasi_no:"3501873",motor_no:"4BT50702045",lastik:"215/75R17.5",muayene_bas:"2026-01-13",muayene_bit:"2027-01-13",durum:"Aktif"},
+  {plaka:"20 KL 066",kategori:"YOL SÜPÜRME",cins:"Yol Süpürme",marka:"BMC",model_yili:"2013",tip:"415 4x2",sasi_no:"NMC415CDSLH200015",motor_no:"ISF38S514157200159",lastik:"215/75R17.5",muayene_bas:"2025-08-13",muayene_bit:"2026-08-13",durum:"Aktif"},
+  {plaka:"20 KY 142",kategori:"YOL SÜPÜRME",cins:"Yol Süpürme",marka:"IVECO",model_yili:"2006",tip:"80-12",sasi_no:"NMSA858100T008361",motor_no:"804025X4984216779X",lastik:"215/75R17.5",muayene_bas:"2026-01-22",muayene_bit:"2027-01-22",durum:"Aktif"},
+  {plaka:"20 Y 2743",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"KUBA",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 Y 3443",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"YUKİ",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 KY 199",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"MONDİAL",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 Y 2573",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"KUBA",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 KN 564",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"MONDİAL",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 Y 3442",kategori:"MOTOSİKLET",cins:"Motosiklet",marka:"YUKİ",model_yili:"",tip:"Motosiklet",sasi_no:"",motor_no:"",lastik:"",muayene_bas:"",muayene_bit:"",durum:"Pasif"},
+  {plaka:"20 KS 903",kategori:"OTOBÜS",cins:"Otobüs",marka:"IVECO",model_yili:"2009",tip:"EBUS 4",sasi_no:"NMS085A000TP04690",motor_no:"FİAT8040455240219023",lastik:"225/75R17.5",muayene_bas:"2025-01-31",muayene_bit:"2026-01-31",durum:"Aktif"},
+  {plaka:"20 Y 0583",kategori:"OTOBÜS",cins:"Otobüs",marka:"OTOCAR",model_yili:"2011",tip:"C 140 S/B50CA",sasi_no:"NLR16C21AAA007417",motor_no:"21903428",lastik:"225/7R 17.5",muayene_bas:"2026-03-04",muayene_bit:"2027-03-04",durum:"Aktif"},
+  {plaka:"20 Y 0582",kategori:"OTOBÜS",cins:"Otobüs",marka:"OTOCAR",model_yili:"2011",tip:"C 140 S/B50 CA",sasi_no:"NLR16C21AAA007416",motor_no:"21903422",lastik:"225/75R17.5",muayene_bas:"2024-01-11",muayene_bit:"2025-01-11",durum:"Aktif"},
+  {plaka:"20 Y 3277",kategori:"OTOBÜS",cins:"Otobüs",marka:"ISUZU",model_yili:"2011",tip:"S 801 NOVO",sasi_no:"NNAM0LNLN02000494",motor_no:"869508",lastik:"225/75R17.5",muayene_bas:"2025-08-07",muayene_bit:"2026-08-07",durum:"Aktif"},
+  {plaka:"20 KL 030",kategori:"OTOBÜS",cins:"Otobüs",marka:"OTOYOL",model_yili:"1996",tip:"M 29 VF",sasi_no:"2950551",motor_no:"804025X203841117X",lastik:"215/75R17.5",muayene_bas:"2025-06-11",muayene_bit:"2026-06-11",durum:"Aktif"}
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let role = null;
+let page = 'dashboard';
+let dbConnected = false;
+let araclar = [];
+let arizalar = [];
+let bakimlar = [];
+let searchQ = '';
+let filterKat = '';
+let filterDurum = '';
+let sortCol = 'plaka';
+let sortAsc = true;
+let editId = null;
+let detayId = null;
+let detayTab = 'bilgi';
+let confirmCb = null;
+
+const today = new Date();
+
+// ═══════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════
+const daysUntil = d => {
+  if (!d) return null;
+  return Math.ceil((new Date(d) - today) / 86400000);
+};
+
+const fmtDate = d => {
+  if (!d) return '—';
+  const dt = new Date(d);
+  if (isNaN(dt)) return '—';
+  return dt.toLocaleDateString('tr-TR');
+};
+
+const dateStatus = d => {
+  const days = daysUntil(d);
+  if (days === null) return {cls:'b-gray', text:'Girilmedi', days:null};
+  if (days < 0) return {cls:'b-red', text:`${Math.abs(days)}g geçti`, days};
+  if (days <= 30) return {cls:'b-red', text:`${days}g kaldı`, days};
+  if (days <= 90) return {cls:'b-orange', text:`${days}g kaldı`, days};
+  return {cls:'b-green', text:`${days}g kaldı`, days};
+};
+
+const muayeneBadge = d => {
+  const s = dateStatus(d);
+  return `<span class="badge ${s.cls}">${d ? fmtDate(d) : '—'} ${d && s.days !== null ? `· ${s.text}` : ''}</span>`;
+};
+
+const escape = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const CAT_ICONS = {
+  'OTOMOBİL':'🚗','KAMYONET':'🚐','İŞ MAKİNESİ':'🏗️','LODER':'🚜',
+  'GRAYDER':'🛤️','EKSKAVATÖR':'⛏️','SİLİNDİR':'🛞',
+  'HAFRİYAT KAMYON':'🚛','TIR-LOBET':'🚚','TANKER':'🛢️',
+  'TRAKTÖR':'🚜','ÇÖP KAMYONU':'🗑️','YOL SÜPÜRME':'🧹',
+  'MOTOSİKLET':'🏍️','OTOBÜS':'🚌'
+};
+
+// ═══════════════════════════════════════════════
+// STORAGE (LocalStorage)
+// ═══════════════════════════════════════════════
+function loadLocal() {
+  const saved = localStorage.getItem('ft_araclar');
+  const parsed = saved ? JSON.parse(saved) : null;
+  if (parsed && parsed.length > 0) {
+    araclar = parsed;
+  } else {
+    // localStorage boş veya hiç yok — Excel verilerini yükle
+    araclar = EXCEL_ARACLAR.map((a, i) => ({
+      ...a,
+      id: 'a_' + i,
+      renk: '',
+      yakit: '',
+      km: '',
+      surucu: '',
+      birim: a.birim || '',
+      vize_bit: '',
+      sigorta_bit: '',
+      trafik_bit: '',
+      notlar: ''
+    }));
+    saveAraclarLocal();
+  }
+  arizalar = JSON.parse(localStorage.getItem('ft_arizalar') || '[]');
+  bakimlar = JSON.parse(localStorage.getItem('ft_bakimlar') || '[]');
+  loadMasrafLocal();
+}
+
+function saveAraclarLocal() {
+  localStorage.setItem('ft_araclar', JSON.stringify(araclar));
+}
+
+function saveArizalarLocal() {
+  localStorage.setItem('ft_arizalar', JSON.stringify(arizalar));
+}
+
+function saveBakimlarLocal() {
+  localStorage.setItem('ft_bakimlar', JSON.stringify(bakimlar));
+}
+
+// API modunda veri kaydetme (sunucuya gönder)
+async function apiSave(type, record, isDelete = false) {
+  if (!API_MODE) return;
+  try {
+    if (isDelete) {
+      await apiCall('DELETE', `/${type}/${record.id}`);
+    } else {
+      // Önce güncellemeyi dene, yoksa ekle
+      await apiCall('PUT', `/${type}/${record.id}`, record)
+        .catch(() => apiCall('POST', `/${type}`, record));
+    }
+  } catch(e) {
+    console.warn('API sync hatası:', e.message);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════
+function doLogin() {
+  const pw = document.getElementById('loginPw').value;
+  const err = document.getElementById('loginErr');
+
+  if (API_MODE) {
+    // Sunucu modunda API ile giriş
+    const usernameMap = { 'acipayam2024': 'admin', 'filo2024': 'izleyici' };
+    const username = usernameMap[pw];
+    if (!username) {
+      err.textContent = 'Şifre yanlış. Tekrar deneyin.';
+      err.style.display = 'block';
+      document.getElementById('loginPw').value = '';
+      return;
+    }
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password: pw })
+    }).then(r => r.json()).then(data => {
+      if (data.token) {
+        API_TOKEN = data.token;
+        localStorage.setItem('ft_api_token', data.token);
+        role = data.role;
+        err.style.display = 'none';
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        loadFromAPI().then(() => { updateSidebarInfo(); goPage('dashboard'); });
+      } else {
+        err.textContent = data.error || 'Giriş hatası';
+        err.style.display = 'block';
+      }
+    }).catch(() => {
+      // API erişilemiyor, localStorage moduna düş
+      offlineLogin(pw, err);
+    });
+  } else {
+    offlineLogin(pw, err);
+  }
+}
+
+function offlineLogin(pw, err) {
+  if (pw === ADMIN_PW) {
+    role = 'admin';
+  } else if (pw === VIEWER_PW) {
+    role = 'viewer';
+  } else {
+    if (err) { err.textContent = 'Şifre yanlış. Tekrar deneyin.'; err.style.display = 'block'; }
+    document.getElementById('loginPw').value = '';
+    return;
+  }
+  if (err) err.style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  loadLocal();
+  updateSidebarInfo();
+  goPage('dashboard');
+}
+
+document.getElementById('loginPw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function doLogout() {
+  role = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginPw').value = '';
+}
+
+function resetData() {
+  if (!confirm('Tüm yerel veriler silinip Excel verileri yeniden yüklensin mi?\n\nEklediğiniz arıza/bakım/masraf kayıtları silinecek!')) return;
+  localStorage.removeItem('ft_araclar');
+  localStorage.removeItem('ft_arizalar');
+  localStorage.removeItem('ft_bakimlar');
+  localStorage.removeItem('ft_masraflar');
+  loadLocal();
+  updateSidebarInfo();
+  goPage('dashboard');
+  showToast('Veriler sıfırlandı, Excel verileri yüklendi ✅');
+}
+
+// ═══════════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════════
+function updateSidebarInfo() {
+  document.getElementById('aracCount').textContent = araclar.length + ' araç kayıtlı';
+  document.getElementById('dbDot').className = 'db-dot dot-green';
+  document.getElementById('dbLabel').textContent = 'Yerel depolama aktif';
+  document.getElementById('roleChip').innerHTML = role === 'admin'
+    ? '<span class="role-chip chip-admin">👑 Admin</span>'
+    : '<span class="role-chip chip-viewer">👁 İzleyici</span>';
+  updateBadges();
+}
+
+function updateBadges() {
+  const alerts = getAlerts();
+  const critAlerts = alerts.filter(a => a.type === 'danger').length;
+  const badge = document.getElementById('vizeBadge');
+  if (critAlerts > 0) {
+    badge.textContent = critAlerts;
+    badge.style.display = 'inline';
+  } else {
+    badge.style.display = 'none';
+  }
+  const openAriza = arizalar.filter(a => a.durum !== 'Çözüldü').length;
+  const ab = document.getElementById('arizaBadge');
+  if (openAriza > 0) {
+    ab.textContent = openAriza;
+    ab.style.display = 'inline';
+  } else {
+    ab.style.display = 'none';
+  }
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+}
+
+function goPage(p) {
+  page = p;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === p);
+  });
+  const titles = {
+    dashboard: 'GENEL DURUM',
+    araclar: 'ARAÇLAR',
+    vize: 'VİZE & MUAYENE',
+    ariza: 'ARIZA KAYITLARI',
+    bakim: 'BAKIM & SERVİS',
+    masraf: 'MASRAF RAPORU',
+    rapor: 'ÖZET & ANALİZ'
+  };
+  document.getElementById('topbarTitle').textContent = titles[p] || p.toUpperCase();
+  toggleSidebar(false);
+  renderPage();
+}
+
+// ═══════════════════════════════════════════════
+// ALERTS
+// ═══════════════════════════════════════════════
+function getAlerts() {
+  const alerts = [];
+  araclar.forEach(a => {
+    const checks = [
+      {key:'vize_bit', label:'Vize', icon:'📋'},
+      {key:'muayene_bit', label:'Muayene', icon:'🔍'},
+      {key:'sigorta_bit', label:'Sigorta', icon:'🛡️'},
+      {key:'trafik_bit', label:'Trafik Sig.', icon:'📄'},
+    ];
+    checks.forEach(({key,label,icon}) => {
+      const days = daysUntil(a[key]);
+      if (days !== null) {
+        if (days < 0) alerts.push({type:'danger', icon, plaka:a.plaka, title:`${a.plaka} — ${label} Süresi Dolmuş`, desc:`${Math.abs(days)} gün önce bitti`, badge:`ACİL`, cls:'b-red'});
+        else if (days <= 7) alerts.push({type:'danger', icon, plaka:a.plaka, title:`${a.plaka} — ${label} Bitiyor`, desc:`${days} gün kaldı`, badge:`${days} GÜN`, cls:'b-red'});
+        else if (days <= 30) alerts.push({type:'warning', icon, plaka:a.plaka, title:`${a.plaka} — ${label} Yaklaşıyor`, desc:`${days} gün kaldı — ${fmtDate(a[key])}`, badge:`${days} GÜN`, cls:'b-orange'});
+      }
+    });
+  });
+  return alerts.sort((a, b) => a.type === 'danger' ? -1 : 1);
+}
+
+// ═══════════════════════════════════════════════
+// RENDER PAGES
+// ═══════════════════════════════════════════════
+function renderPage() {
+  const topActions = document.getElementById('topbarActions');
+  topActions.innerHTML = '';
+
+  const content = document.getElementById('content');
+
+  if (page === 'dashboard') {
+    topActions.innerHTML = `<button id="dlBtn" class="btn btn-sec btn-sm" onclick="openDownloadMenu()">⬇️ İndir</button>`;
+    content.innerHTML = renderDashboard();
+    setTimeout(initDashboardCharts, 50);
+  } else if (page === 'araclar') {
+    if (role === 'admin') {
+      topActions.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openAracModal()">+ Araç Ekle</button><button id="dlBtn" class="btn btn-sec btn-sm" onclick="openDownloadMenu()">⬇️ İndir</button>`;
+    }
+    content.innerHTML = renderAraclar();
+  } else if (page === 'vize') {
+    content.innerHTML = renderVize();
+  } else if (page === 'ariza') {
+    if (role === 'admin') {
+      topActions.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openArizaModal()">+ Arıza Ekle</button>`;
+    }
+    content.innerHTML = renderAriza();
+  } else if (page === 'bakim') {
+    if (role === 'admin') {
+      topActions.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openBakimModal()">+ Bakım Ekle</button>`;
+    }
+    content.innerHTML = renderBakim();
+  } else if (page === 'masraf') {
+    if (role === 'admin') {
+      topActions.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openMasrafModal()">+ Masraf Ekle</button><button id="dlBtn" class="btn btn-sec btn-sm" onclick="openDownloadMenu()">⬇️ İndir</button>`;
+    } else {
+      topActions.innerHTML = `<button id="dlBtn" class="btn btn-sec btn-sm" onclick="openDownloadMenu()">⬇️ İndir</button>`;
+    }
+    content.innerHTML = renderMasraf();
+  } else if (page === 'rapor') {
+    topActions.innerHTML = `<button id="dlBtn" class="btn btn-sec btn-sm" onclick="openDownloadMenu()">⬇️ İndir</button>`;
+    content.innerHTML = renderRapor();
+    setTimeout(initRaporCharts, 50);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// SAFI CSS GRAFİK YARDIMCI FONKSİYONLAR
+// ═══════════════════════════════════════════════
+function cssDonut(segments, total, centerLabel) {
+  if (!total) return '<div style="text-align:center;color:var(--txt3);padding:30px">Veri yok</div>';
+  const colors = ['#1a7a4a','#c0392b','#b85c00','#7a6000','#1a4fa0','#1565c0'];
+  let pcts = segments.filter(s=>s.val>0);
+  let cumulative = 0;
+  const size = 200;
+  const r = 72, cx = 100, cy = 100, stroke = 26;
+  const circumference = 2 * Math.PI * r;
+  let svgParts = '';
+  pcts.forEach((s, i) => {
+    const pct = s.val / total;
+    const dash = pct * circumference;
+    const offset = circumference - cumulative * circumference;
+    svgParts += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="${s.color || colors[i % colors.length]}"
+      stroke-width="${stroke}"
+      stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}"
+      stroke-dashoffset="${offset.toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})"
+    />`;
+    cumulative += pct;
+  });
+  const legend = pcts.map((s,i) => {
+    const pctVal = total > 0 ? Math.round(s.val/total*100) : 0;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--brd)">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.color||colors[i%colors.length]};flex-shrink:0"></span>
+        <span style="font-size:12px;color:var(--txt)">${escape(s.label)}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--txt)">${s.val}</span>
+        <span style="font-size:10px;color:var(--txt3);width:28px;text-align:right">%${pctVal}</span>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div style="display:flex;gap:16px;align-items:center">
+    <div style="position:relative;width:${size}px;height:${size}px;flex-shrink:0">
+      <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--brd)" stroke-width="${stroke}"/>
+        ${svgParts}
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="font-family:var(--font-display);font-size:34px;color:var(--txt);line-height:1">${total}</div>
+        <div style="font-size:9px;color:var(--txt3);font-family:var(--font-mono);letter-spacing:.1em;margin-top:3px">${centerLabel}</div>
+      </div>
+    </div>
+    <div style="flex:1">${legend}</div>
+  </div>`;
+}
+
+function cssHBar(items, color, gradient) {
+  if (!items.length) return '<div style="color:var(--txt3);text-align:center;padding:20px">Veri yok</div>';
+  const max = Math.max(...items.map(i=>i.val));
+  const colors = ['#1d6aff','#00c8ff','#16c784','#f5c518','#ff8c42','#f63d68','#a855f7','#ec4899'];
+  return `<div style="display:flex;flex-direction:column;gap:7px">
+    ${items.map((item, i) => {
+      const pct = max > 0 ? Math.round(item.val/max*100) : 0;
+      const c = color || colors[i % colors.length];
+      return `<div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px">
+          <span style="color:var(--txt2);font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%">${escape(item.label)}</span>
+          <span style="color:var(--txt);font-weight:600">${item.val.toLocaleString('tr-TR')}${item.unit||''}</span>
+        </div>
+        <div style="background:var(--brd);border-radius:3px;height:8px;overflow:hidden">
+          <div style="background:${gradient?`hsl(${210+i*15},75%,55%)`:c};height:100%;width:${pct}%;border-radius:3px;transition:width .6s ease"></div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function cssVBar(items, color) {
+  if (!items.length) return '<div style="color:var(--txt3);text-align:center;padding:20px">Veri yok</div>';
+  const max = Math.max(...items.map(i=>i.val));
+  const barH = 120;
+  return `<div style="display:flex;align-items:flex-end;gap:8px;height:${barH+40}px;padding-bottom:24px;position:relative">
+    <div style="position:absolute;bottom:24px;left:0;right:0;top:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+      ${[0,25,50,75,100].map(p => `<div style="border-top:1px dashed var(--brd);width:100%;position:relative">
+        <span style="position:absolute;right:0;top:-8px;font-size:9px;color:var(--txt3);font-family:var(--font-mono)">₺${Math.round(max*p/100/1000)}K</span>
+      </div>`).join('')}
+    </div>
+    ${items.map(item => {
+      const pct = max > 0 ? Math.round(item.val/max*100) : 0;
+      const h = Math.round(pct * barH / 100);
+      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:${barH}px;position:relative;z-index:1">
+        <div title="${item.label}: ₺${item.val.toLocaleString('tr-TR')}" style="width:100%;background:${color};border-radius:4px 4px 0 0;height:${h}px;min-height:${pct>0?2:0}px;transition:height .6s ease;cursor:default"></div>
+      </div>`;
+    }).join('')}
+    <div style="position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px">
+      ${items.map(item => `<div style="flex:1;text-align:center;font-size:9px;color:var(--txt3);font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escape(item.label)}</div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function cssStackedBar(haftaKeys, byHafta) {
+  if (!haftaKeys.length) return '<div style="color:var(--txt3);text-align:center;padding:20px">Veri yok</div>';
+  const maxVal = Math.max(...haftaKeys.map(h => (byHafta[h].mal||0) + (byHafta[h].hiz||0)));
+  const barH = 150;
+  return `<div>
+    <div style="display:flex;gap:16px;margin-bottom:10px;justify-content:flex-end;align-items:center">
+      <span style="font-size:11px;color:var(--org);display:flex;align-items:center;gap:5px">
+        <span style="display:inline-block;width:12px;height:12px;background:var(--org);border-radius:2px"></span>Mal Alım
+      </span>
+      <span style="font-size:11px;color:#7a6000;display:flex;align-items:center;gap:5px">
+        <span style="display:inline-block;width:12px;height:12px;background:#d4a500;border-radius:2px"></span>Hizmet Alım
+      </span>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:12px;padding-bottom:30px;position:relative">
+      <!-- Y ekseni kılavuz çizgileri -->
+      <div style="position:absolute;bottom:30px;left:0;right:0;top:0;pointer-events:none">
+        ${[0,25,50,75,100].map(p => `
+          <div style="position:absolute;left:0;right:0;bottom:${p}%;border-top:1px dashed var(--brd)">
+            <span style="position:absolute;right:100%;padding-right:4px;font-size:9px;color:var(--txt3);font-family:var(--font-mono);transform:translateY(50%);white-space:nowrap">₺${Math.round(maxVal*p/100/1000)}K</span>
+          </div>`).join('')}
+      </div>
+      ${haftaKeys.map(h => {
+        const mal = byHafta[h].mal||0;
+        const hiz = byHafta[h].hiz||0;
+        const total = mal + hiz;
+        const totalH = maxVal > 0 ? Math.round(total/maxVal*barH) : 0;
+        const malH  = total > 0 ? Math.round(mal/total*totalH) : 0;
+        const hizH  = totalH - malH;
+        const label = h.replace(' 2025','').replace(' 2024','');
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:${barH}px;position:relative;z-index:1;cursor:default"
+          title="${label}&#10;Mal Alım: ₺${mal.toLocaleString('tr-TR')}&#10;Hizmet Alım: ₺${hiz.toLocaleString('tr-TR')}&#10;Toplam: ₺${total.toLocaleString('tr-TR')}">
+          ${totalH > 20 ? `<div style="text-align:center;font-size:9px;color:var(--txt2);font-family:var(--font-mono);margin-bottom:2px;font-weight:600">₺${Math.round(total/1000)}K</div>` : ''}
+          ${hizH>0 ? `<div style="background:#d4a500;height:${hizH}px;border-radius:4px 4px 0 0"></div>` : ''}
+          ${malH>0 ? `<div style="background:var(--org);height:${malH}px;${hizH===0?'border-radius:4px 4px 0 0':''}"></div>` : ''}
+          <div style="position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:9px;color:var(--txt2);font-family:var(--font-mono);font-weight:600">${escape(label)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function cssBirimBars(byBirim) {
+  const colors = ['#1d6aff','#16c784','#f5c518','#ff8c42','#f63d68'];
+  const entries = Object.entries(byBirim).sort((a,b)=>b[1]-a[1]);
+  const total = entries.reduce((s,[,v])=>s+v, 0);
+  return `<div style="display:flex;flex-direction:column;gap:10px">
+    ${entries.map(([b,v],i)=>{
+      const pct = total > 0 ? Math.round(v/total*100) : 0;
+      const label = b.replace(' Müdr.','').replace(' Müdürlüğü','');
+      return `<div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+          <span style="color:${colors[i%colors.length]};font-weight:600">${escape(label)}</span>
+          <span style="color:var(--txt);font-family:var(--font-mono)">₺${v.toLocaleString('tr-TR')} · %${pct}</span>
+        </div>
+        <div style="background:var(--brd);border-radius:4px;height:10px;overflow:hidden">
+          <div style="background:${colors[i%colors.length]};height:100%;width:${pct}%;border-radius:4px;transition:width .6s ease"></div>
+        </div>
+      </div>`;
+    }).join('')}
+    <div style="font-size:10px;color:var(--txt3);text-align:right;font-family:var(--font-mono);margin-top:4px">Toplam: ₺${total.toLocaleString('tr-TR')}</div>
+  </div>`;
+}
+
+// ── DASHBOARD ──
+function renderDashboard() {
+  const aktif   = araclar.filter(a => a.durum === 'Aktif').length;
+  const pasif   = araclar.filter(a => a.durum === 'Pasif').length;
+  const arizali = araclar.filter(a => a.durum === 'Arızalı').length;
+  const bakimda = araclar.filter(a => a.durum === 'Bakımda').length;
+  const openAriza = arizalar.filter(a => a.durum !== 'Çözüldü').length;
+  const cozulen  = arizalar.filter(a => a.durum === 'Çözüldü').length;
+  const alerts   = getAlerts();
+  const kritik   = alerts.filter(a => a.type === 'danger').length;
+  const uyari    = alerts.filter(a => a.type === 'warning').length;
+  const topMasraf = masraflar.reduce((s,m) => s+(m.toplam||0), 0);
+  const topKademe = masraflar.filter(m=>(m.hizmet_yer||'').includes('Kademe')).reduce((s,m)=>s+(m.toplam||0),0);
+  const topMal    = masraflar.reduce((s,m) => s+(m.mal_maliyet||0), 0);
+  const topHiz    = masraflar.reduce((s,m) => s+(m.hizmet_maliyet||0), 0);
+
+  // Kategori sayıları
+  const katCounts = {};
+  araclar.forEach(a => { katCounts[a.kategori] = (katCounts[a.kategori]||0)+1; });
+
+  // Haftalık masraf
+  const byHafta = {};
+  masraflar.forEach(m => {
+    if (!byHafta[m.hafta]) byHafta[m.hafta] = {mal:0, hiz:0, toplam:0};
+    byHafta[m.hafta].mal     += (m.mal_maliyet||0);
+    byHafta[m.hafta].hiz     += (m.hizmet_maliyet||0);
+    byHafta[m.hafta].toplam  += (m.toplam||0);
+  });
+  const haftaKeys = Object.keys(byHafta).sort();
+
+  // Top 8 araç masraf
+  const byPlakaMasraf = {};
+  masraflar.forEach(m => { byPlakaMasraf[m.plaka] = (byPlakaMasraf[m.plaka]||0)+(m.toplam||0); });
+  const top8 = Object.entries(byPlakaMasraf).sort((a,b)=>b[1]-a[1]).slice(0,8);
+
+  // Birim masraf
+  const byBirim = {};
+  masraflar.forEach(m => {
+    const b = (m.birim||'Diğer').replace(' Müdr.','');
+    byBirim[b] = (byBirim[b]||0)+(m.toplam||0);
+  });
+
+  // Araç yaş dağılımı
+  const ageCounts = {'1999 ve öncesi':0,'2000–2009':0,'2010–2015':0,'2016–2020':0,'2021 ve sonrası':0};
+  araclar.forEach(a => {
+    const y = parseInt(a.model_yili)||0;
+    if (!y) return;
+    if (y <= 1999) ageCounts['1999 ve öncesi']++;
+    else if (y <= 2009) ageCounts['2000–2009']++;
+    else if (y <= 2015) ageCounts['2010–2015']++;
+    else if (y <= 2020) ageCounts['2016–2020']++;
+    else ageCounts['2021 ve sonrası']++;
+  });
+
+  // Muayene takvimi
+  const muayeneAylar = {};
+  const now = new Date();
+  araclar.forEach(a => {
+    if (!a.muayene_bit) return;
+    const d = new Date(a.muayene_bit);
+    const diffDays = Math.ceil((d - now) / 86400000);
+    if (diffDays >= 0 && diffDays <= 180) {
+      const ayNames = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+      const ayKey = `${ayNames[d.getMonth()]} ${d.getFullYear()}`;
+      muayeneAylar[ayKey] = (muayeneAylar[ayKey]||0) + 1;
+    }
+  });
+  const muayeneExpired = araclar.filter(a => a.muayene_bit && daysUntil(a.muayene_bit) < 0).length;
+
+  // Son kayıtlar
+  const sonArizalar = [...arizalar].sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||'')).slice(0,5);
+  const sonMasraflar = [...masraflar].slice(0,5);
+
+  // Arıza türü
+  const arizaTur = {};
+  arizalar.forEach(ar => { const t = ar.tur||'Diğer'; arizaTur[t]=(arizaTur[t]||0)+1; });
+
+  const aktifPct  = araclar.length ? Math.round(aktif/araclar.length*100) : 0;
+  const kademePct = topMasraf ? Math.round(topKademe/topMasraf*100) : 0;
+
+  return buildDashboardHTML({
+    aktif,pasif,arizali,bakimda,openAriza,cozulen,alerts,kritik,uyari,
+    topMasraf,topKademe,topMal,topHiz,
+    katCounts,byHafta,haftaKeys,top8,byBirim,ageCounts,
+    muayeneAylar,muayeneExpired,sonArizalar,sonMasraflar,arizaTur,
+    aktifPct,kademePct
+  });
+}
+
+// Gauge yardımcı — renderDashboard dışında tanımlı
+function gaugeBar(pct, color, label, sub) {
+  const clamp = Math.min(100, Math.max(0, pct));
+  const cx = 75, cy = 68, r = 52;
+  const strokeW = 12;
+
+  // Yarım daire: soldan (π) → sağa (0), sweep-flag=1 (clockwise)
+  // %0 → başlangıç noktasında, %100 → tam sağda
+  // Aktif arc: sol ucundan başlayıp clamp kadarlık açıya kadar
+  const totalAngle = Math.PI; // 180° = yarım daire
+  const activeAngle = (clamp / 100) * totalAngle;
+
+  // Sol uç = cx-r, cy  (açı=π)
+  // Sağ uç = cx+r, cy  (açı=0)
+  // clamp% noktası = açı π - activeAngle (soldan sağa gidince açı azalır)
+  const endAngle = Math.PI - activeAngle;
+  const ex = cx + r * Math.cos(endAngle);
+  const ey = cy - r * Math.sin(endAngle); // SVG y ekseni ters: -sin
+
+  // large-arc-flag: activeAngle > 180° ise 1, ama biz maks 180° yaparız, yani hep 0
+  const largeArc = activeAngle > Math.PI ? 1 : 0;
+
+  // Arka plan: tam yarım daire (sol → sağ, clockwise sweep=1)
+  const bgPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+
+  // Aktif arc: sol → endAngle noktası, clockwise sweep=1
+  const activePath = clamp > 0
+    ? `M ${cx - r} ${cy} A ${r} ${r} 0 ${largeArc} 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`
+    : '';
+
+  return `<div style="text-align:center">
+    <svg width="150" height="82" viewBox="0 0 150 82">
+      <!-- arka plan -->
+      <path d="${bgPath}" fill="none" stroke="var(--brd)" stroke-width="${strokeW}" stroke-linecap="round"/>
+      <!-- aktif dolgu -->
+      ${clamp > 0 ? `<path d="${activePath}" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-linecap="round"/>` : ''}
+      <!-- iğne noktası -->
+      ${clamp > 0 ? `<circle cx="${ex.toFixed(2)}" cy="${ey.toFixed(2)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/>` : ''}
+      <!-- yüzde -->
+      <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="19" font-weight="bold"
+        font-family="Bebas Neue,Arial,sans-serif" fill="${color}">${clamp}%</text>
+      <!-- etiket -->
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="7.5"
+        font-family="JetBrains Mono,monospace" fill="var(--txt3)" letter-spacing="1.5">${label}</text>
+    </svg>
+    <div style="font-size:11px;color:var(--txt2);margin-top:1px">${sub}</div>
+  </div>`;
+}
+
+function buildDashboardHTML(d) {
+  const {
+    aktif,pasif,arizali,bakimda,openAriza,cozulen,alerts,kritik,uyari,
+    topMasraf,topKademe,topMal,topHiz,
+    katCounts,byHafta,haftaKeys,top8,byBirim,ageCounts,
+    muayeneAylar,muayeneExpired,sonArizalar,sonMasraflar,arizaTur,
+    aktifPct,kademePct
+  } = d;
+  const fmtN = n => Number(n).toLocaleString('tr-TR');
+
+  return `
+  <!-- TOPBAR BANNER -->
+  <div style="background:linear-gradient(135deg,#1a4fa0,#1565c0);border-radius:10px;padding:14px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;color:white">
+    <div>
+      <div style="font-family:var(--font-display);font-size:18px;letter-spacing:2px;opacity:.9">T.C. ACIPAYAM BELEDİYESİ</div>
+      <div style="font-size:11px;opacity:.65;margin-top:2px;font-family:var(--font-mono)">FEN İŞLERİ MÜDÜRLÜĞÜ · ARAÇ TAKİP SİSTEMİ · ${new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'})}</div>
+    </div>
+    <div style="display:flex;gap:24px;text-align:center">
+      <div><div style="font-family:var(--font-display);font-size:30px">${araclar.length}</div><div style="font-size:9px;opacity:.6;font-family:var(--font-mono)">TOPLAM ARAÇ</div></div>
+      <div><div style="font-family:var(--font-display);font-size:30px">${masraflar.length}</div><div style="font-size:9px;opacity:.6;font-family:var(--font-mono)">MASRAF KAYDI</div></div>
+      <div><div style="font-family:var(--font-display);font-size:30px">${arizalar.length}</div><div style="font-size:9px;opacity:.6;font-family:var(--font-mono)">ARIZA KAYDI</div></div>
+    </div>
+  </div>
+
+  <!-- KPI SATIRLAR -->
+  <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-bottom:14px">
+    <div class="stat-card sc-green" onclick="goPage('araclar')" style="cursor:pointer">
+      <div class="stat-icon">🟢</div>
+      <div class="stat-val sv-green">${aktif}</div>
+      <div class="stat-lbl">Operasyonel</div>
+      <div class="stat-sub">Görevde aktif araç</div>
+    </div>
+    <div class="stat-card sc-red" onclick="goPage('araclar')" style="cursor:pointer">
+      <div class="stat-icon">🔴</div>
+      <div class="stat-val sv-red">${pasif}</div>
+      <div class="stat-lbl">Hizmet Dışı</div>
+      <div class="stat-sub">${arizali} arızalı · ${bakimda} bakımda</div>
+    </div>
+    <div class="stat-card sc-orange" onclick="goPage('ariza')" style="cursor:pointer">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-val sv-orange">${openAriza}</div>
+      <div class="stat-lbl">Bekleyen Arıza</div>
+      <div class="stat-sub">${cozulen} tamamlandı</div>
+    </div>
+    <div class="stat-card sc-red" onclick="goPage('vize')" style="cursor:pointer">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-val sv-red">${kritik}</div>
+      <div class="stat-lbl">Kritik Uyarı</div>
+      <div class="stat-sub">${uyari} yaklaşan · ${muayeneExpired} geçmiş muayene</div>
+    </div>
+    <div class="stat-card sc-blue" onclick="goPage('masraf')" style="cursor:pointer">
+      <div class="stat-icon">💰</div>
+      <div class="stat-val sv-blue" style="font-size:18px">${topMasraf.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Toplam Masraf</div>
+      <div class="stat-sub">%${kademePct} kademede yapıldı</div>
+    </div>
+  </div>
+
+  <!-- SATIR 1: Göstergeler + Durum Donut + Masraf Donut -->
+  <div style="display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:12px;margin-bottom:12px">
+
+    <!-- Gösterge paneli -->
+    <div class="chart-box">
+      <div class="chart-title">📊 Filo Gösterge Paneli</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          ${gaugeBar(aktifPct, '#1a7a4a', 'OPERASYONEL', `${aktif} araç görevde`)}
+        </div>
+        <div style="border-top:1px solid var(--brd);padding-top:12px">
+          ${gaugeBar(kademePct, '#1a4fa0', 'KADEME ORANI', `${fmtN(topKademe)} ₺ kademede`)}
+        </div>
+        <div style="border-top:1px solid var(--brd);padding-top:12px">
+          ${gaugeBar(arizalar.length ? Math.round(cozulen/arizalar.length*100) : 0, '#1a7a4a', 'ÇÖZÜM ORANI', `${cozulen}/${arizalar.length} arıza`)}
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">🚗 Araç Filo Durumu</div>
+      ${cssDonut([
+        {label:'Operasyonel',  val:aktif,   color:'#1a7a4a'},
+        {label:'Hizmet Dışı',  val:pasif,   color:'#c0392b'},
+        {label:'Arızalı',      val:arizali, color:'#b85c00'},
+        {label:'Bakım/Onarım', val:bakimda, color:'#7a6000'},
+      ], araclar.length, 'ARAÇ')}
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">💰 Masraf Kaynak Dağılımı</div>
+      ${cssDonut([
+        {label:'Kademe (Tasarruf)', val:topKademe,                    color:'#1a7a4a'},
+        {label:'Dış Hizmet',        val:Math.max(0,topHiz-topKademe), color:'#b85c00'},
+        {label:'Mal Alım',          val:topMal,                       color:'#1a4fa0'},
+      ], topMasraf, 'TOPLAM ₺')}
+    </div>
+  </div>
+
+  <!-- SATIR 2: Haftalık Masraf + Kategori -->
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="chart-box">
+      <div class="chart-title">📅 Haftalık Masraf — Mal / Hizmet Alım (₺)</div>
+      ${cssStackedBar(haftaKeys, byHafta)}
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">📊 Araç Kategorisi Dağılımı</div>
+      ${cssHBar(Object.entries(katCounts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({label:k,val:v})),'#1a4fa0')}
+    </div>
+  </div>
+
+  <!-- SATIR 3: Top 8 + Araç Yaşı + Arıza Türü -->
+  <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="chart-box">
+      <div class="chart-title">🏆 En Yüksek Masraflı Araçlar — Top 8 (₺)</div>
+      ${cssHBar(top8.map(([p,v])=>({label:p, val:v, unit:' ₺'})),null,true)}
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🗓️ Araç Model Yılı Grupları</div>
+      ${cssHBar(Object.entries(ageCounts).filter(([,v])=>v>0).map(([k,v])=>({label:k,val:v})),'#1565c0')}
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🔧 Arıza Türü Dağılımı</div>
+      ${Object.keys(arizaTur).length
+        ? cssHBar(Object.entries(arizaTur).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>({label:k,val:v})),'#c0392b')
+        : '<div style="text-align:center;padding:20px;color:var(--txt3);font-size:12px">Henüz arıza kaydı yok</div>'
+      }
+    </div>
+  </div>
+
+  <!-- SATIR 4: Muayene Takvimi + Son İşlemler -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+    <div class="chart-box">
+      <div class="chart-title">📋 Muayene Takvimi — Önümüzdeki 6 Ay</div>
+      ${Object.keys(muayeneAylar).length > 0
+        ? cssHBar(Object.entries(muayeneAylar).map(([k,v])=>({label:k,val:v})),'#1a7a4a')
+        : `<div style="text-align:center;padding:24px;color:var(--grn)">
+             <div style="font-size:32px;margin-bottom:8px">✅</div>
+             <div style="font-size:13px;font-weight:600">6 ayda dolacak muayene yok</div>
+           </div>`
+      }
+      ${muayeneExpired > 0
+        ? `<div style="margin-top:10px;padding:8px 12px;background:var(--red-b);border:1px solid rgba(192,57,43,.2);border-radius:7px;font-size:12px;color:var(--red);font-weight:600;display:flex;align-items:center;gap:8px">
+             <span>⛔</span><span>${muayeneExpired} aracın muayene süresi geçmiş — hemen yenilenmeli!</span>
+           </div>` : ''
+      }
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="chart-box" style="flex:1">
+        <div class="chart-title">🕐 Son Arıza Kayıtları</div>
+        ${sonArizalar.length === 0
+          ? '<div style="text-align:center;padding:16px;color:var(--txt3);font-size:12px">Henüz arıza kaydı yok</div>'
+          : sonArizalar.map(ar => {
+              const arac = araclar.find(a => a.id === ar.arac_id);
+              const dcls = {'Açık':'var(--red)','Devam Ediyor':'var(--org)','Çözüldü':'var(--grn)'}[ar.durum]||'var(--txt3)';
+              return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--brd)">
+                <span class="plaka-tag" style="font-size:10px;flex-shrink:0">${escape(arac?.plaka||'—')}</span>
+                <span style="flex:1;font-size:12px;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escape(ar.aciklama||'—')}</span>
+                <span style="font-size:10px;font-weight:600;color:${dcls};flex-shrink:0">${ar.durum||''}</span>
+              </div>`;
+            }).join('')
+        }
+        <div style="margin-top:8px;text-align:right"><button class="btn btn-sec btn-sm" onclick="goPage('ariza')">Tümü →</button></div>
+      </div>
+
+      <div class="chart-box" style="flex:1">
+        <div class="chart-title">💸 Son Masraf İşlemleri</div>
+        ${sonMasraflar.length === 0
+          ? '<div style="text-align:center;padding:16px;color:var(--txt3);font-size:12px">Henüz masraf kaydı yok</div>'
+          : sonMasraflar.map(m => {
+              const isKademe = (m.hizmet_yer||'').includes('Kademe');
+              return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--brd)">
+                <span class="plaka-tag" style="font-size:10px;flex-shrink:0">${escape(m.plaka)}</span>
+                <span style="flex:1;font-size:12px;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escape(m.yapilan||'—')}</span>
+                <span style="font-size:11px;font-weight:700;color:var(--acc);flex-shrink:0;font-family:var(--font-mono)">${(m.toplam||0).toLocaleString('tr-TR')}₺</span>
+              </div>`;
+            }).join('')
+        }
+        <div style="margin-top:8px;text-align:right"><button class="btn btn-sec btn-sm" onclick="goPage('masraf')">Tümü →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UYARILAR -->
+  ${alerts.length > 0 ? `
+  <div class="sec-hdr">
+    <div class="sec-title">⚠️ Uyarılar & Yaklaşan Tarihler</div>
+    <span class="badge ${kritik > 0 ? 'b-red' : 'b-yellow'}">${alerts.length} uyarı</span>
+  </div>
+  <div class="alert-list">
+    ${alerts.slice(0,8).map(a=>`
+    <div class="alert-item alert-${a.type}" onclick="openDetayByPlaka('${escape(a.plaka)}')" style="cursor:pointer">
+      <span class="alert-icon">${a.icon}</span>
+      <div class="alert-content"><div class="alert-title">${escape(a.title)}</div><div class="alert-desc">${escape(a.desc)}</div></div>
+      <span class="badge ${a.cls}">${a.badge}</span>
+    </div>`).join('')}
+  </div>` : `
+  <div style="background:var(--grn-b);border:1px solid rgba(26,122,74,.2);border-radius:9px;padding:14px 18px;display:flex;align-items:center;gap:12px">
+    <span style="font-size:24px">✅</span>
+    <div>
+      <div style="font-weight:600;color:var(--grn)">Tüm tarihler güncel</div>
+      <div style="font-size:12px;color:var(--txt2)">Kritik muayene veya vize uyarısı bulunmuyor.</div>
+    </div>
+  </div>`}
+  `;
+
+}
+
+
+function initDashboardCharts() {
+  // Saf CSS/HTML grafikler - dış bağımlılık yok
+}
+// ── ARAÇLAR ──
+function getFilteredAraclar() {
+  return araclar.filter(a => {
+    const q = searchQ.toLowerCase();
+    const matchQ = !q || a.plaka.toLowerCase().includes(q) || (a.marka||'').toLowerCase().includes(q) || (a.tip||'').toLowerCase().includes(q) || (a.cins||'').toLowerCase().includes(q);
+    const matchKat = !filterKat || a.kategori === filterKat;
+    const matchD = !filterDurum || a.durum === filterDurum;
+    return matchQ && matchKat && matchD;
+  }).sort((a, b) => {
+    let va = (a[sortCol]||''), vb = (b[sortCol]||'');
+    if (sortCol === 'model_yili') { va = parseInt(va)||0; vb = parseInt(vb)||0; }
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+}
+
+function renderAraclar() {
+  const filtered = getFilteredAraclar();
+  const cats = [...new Set(araclar.map(a => a.kategori))].sort();
+
+  let html = `<div class="table-wrap">
+  <div class="table-toolbar">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="aracSearchInput" placeholder="Plaka, marka, tip ara..." value="${escape(searchQ)}"
+        oninput="searchQ=this.value;clearTimeout(window._st);window._st=setTimeout(()=>{const el=document.getElementById('aracSearchInput');const pos=el?el.selectionStart:-1;renderPage();const el2=document.getElementById('aracSearchInput');if(el2){el2.focus();try{el2.setSelectionRange(pos,pos);}catch(e){}}},180)" />
+    </div>
+    <select class="fsel" onchange="filterKat=this.value;renderPage()">
+      <option value="">Tüm Kategoriler</option>
+      ${cats.map(c => `<option value="${escape(c)}" ${filterKat===c?'selected':''}>${CAT_ICONS[c]||''} ${escape(c)}</option>`).join('')}
+    </select>
+    <select class="fsel" onchange="filterDurum=this.value;renderPage()">
+      <option value="">Tüm Durum</option>
+      <option value="Aktif" ${filterDurum==='Aktif'?'selected':''}>✅ Aktif</option>
+      <option value="Pasif" ${filterDurum==='Pasif'?'selected':''}>❌ Pasif</option>
+      <option value="Arızalı" ${filterDurum==='Arızalı'?'selected':''}>🔧 Arızalı</option>
+      <option value="Bakımda" ${filterDurum==='Bakımda'?'selected':''}>🛠️ Bakımda</option>
+    </select>
+    <span class="badge b-blue">${filtered.length} araç</span>
+  </div>
+  <div class="tbl-scroll"><table>
+  <thead><tr>
+    <th onclick="doSort('plaka')">PLAKA ${sortCol==='plaka'?(sortAsc?'↑':'↓'):''}</th>
+    <th onclick="doSort('kategori')">KATEGORİ ${sortCol==='kategori'?(sortAsc?'↑':'↓'):''}</th>
+    <th onclick="doSort('marka')">MARKA / TİP ${sortCol==='marka'?(sortAsc?'↑':'↓'):''}</th>
+    <th onclick="doSort('model_yili')" class="hide-mob">YIL</th>
+    <th onclick="doSort('durum')">DURUM</th>
+    <th class="hide-mob">MUAYENE BİTİŞ</th>
+    ${role==='admin'?'<th>İŞLEM</th>':''}
+  </tr></thead>
+  <tbody>`;
+
+  if (filtered.length === 0) {
+    html += `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--txt3)">Sonuç bulunamadı</td></tr>`;
+  } else {
+    filtered.forEach(a => {
+      const ms = dateStatus(a.muayene_bit);
+      const dotMap = {Aktif:'dot-green',Arızalı:'dot-red',Bakımda:'dot-orange',Pasif:'dot-gray'};
+      html += `<tr onclick="openDetayById('${escape(a.id)}')">
+        <td><span class="plaka-tag">${escape(a.plaka)}</span></td>
+        <td><span class="badge b-blue" style="font-size:9px">${escape(a.kategori)}</span></td>
+        <td><strong>${escape(a.marka||'—')}</strong> <span style="color:var(--txt2);font-size:12px">${escape(a.tip||'')}</span></td>
+        <td class="hide-mob" style="font-family:var(--font-mono);font-size:11px">${a.model_yili||'—'}</td>
+        <td><span class="status-dot"><span class="dot ${dotMap[a.durum]||'dot-gray'}"></span>${escape(a.durum)}</span></td>
+        <td class="hide-mob">${a.muayene_bit ? `<span class="badge ${ms.cls}">${fmtDate(a.muayene_bit)}</span>` : '<span style="color:var(--txt3)">—</span>'}</td>
+        ${role==='admin'?`<td onclick="event.stopPropagation()"><div style="display:flex;gap:5px">
+          <button class="btn btn-sec btn-sm" onclick="openAracModal('${escape(a.id)}')">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmDeleteArac('${escape(a.id)}','${escape(a.plaka)}')">🗑️</button>
+        </div></td>`:''}
+      </tr>`;
+    });
+  }
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ── VİZE ──
+function renderVize() {
+  const sorted = [...araclar].sort((a, b) => {
+    const da = daysUntil(a.muayene_bit) ?? 99999;
+    const db = daysUntil(b.muayene_bit) ?? 99999;
+    return da - db;
+  });
+
+  let html = `<div class="table-wrap vize-table"><div class="tbl-scroll"><table>
+  <thead><tr>
+    <th>PLAKA</th><th>MARKA / TİP</th>
+    <th>MUAYENE BİT.</th><th>VİZE BİT.</th>
+    <th>SİGORTA BİT.</th><th>TRAFİK SİG.</th>
+    ${role==='admin'?'<th>GÜNCELLE</th>':''}
+  </tr></thead><tbody>`;
+
+  sorted.forEach(a => {
+    const ms = dateStatus(a.muayene_bit);
+    const vs = dateStatus(a.vize_bit);
+    const ss = dateStatus(a.sigorta_bit);
+    const ts = dateStatus(a.trafik_bit);
+    html += `<tr onclick="openDetayById('${escape(a.id)}')">
+      <td><span class="plaka-tag">${escape(a.plaka)}</span></td>
+      <td><strong>${escape(a.marka||'—')}</strong></td>
+      <td><span class="badge ${ms.cls}">${fmtDate(a.muayene_bit)||'—'}</span>${ms.days!==null?`<br><span style="font-size:10px;color:var(--txt3);font-family:var(--font-mono)">${ms.text}</span>`:''}</td>
+      <td><span class="badge ${vs.cls}">${fmtDate(a.vize_bit)||'—'}</span></td>
+      <td><span class="badge ${ss.cls}">${fmtDate(a.sigorta_bit)||'—'}</span></td>
+      <td><span class="badge ${ts.cls}">${fmtDate(a.trafik_bit)||'—'}</span></td>
+      ${role==='admin'?`<td onclick="event.stopPropagation()"><button class="btn btn-sec btn-sm" onclick="openAracModal('${escape(a.id)}')">✏️</button></td>`:''}
+    </tr>`;
+  });
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ── ARIZA ──
+function renderAriza() {
+  const oncelikCls = {Kritik:'b-red',Yüksek:'b-orange',Orta:'b-yellow',Düşük:'b-blue'};
+  const durumCls = {'Açık':'b-red','Devam Ediyor':'b-orange','Çözüldü':'b-green'};
+
+  const colspan = role === 'admin' ? 10 : 9;
+
+  let html = `<div class="table-wrap"><div class="tbl-scroll"><table>
+  <thead><tr>
+    <th>TARİH</th>
+    <th>HAFTA</th>
+    <th>PLAKA</th>
+    <th>TÜR</th>
+    <th>AÇIKLAMA</th>
+    <th>BİRİM</th>
+    <th>HİZMET YERİ</th>
+    <th>MAL (₺)</th>
+    <th>HİZMET (₺)</th>
+    <th>ÖNCELİK</th>
+    <th>DURUM</th>
+    ${role==='admin'?'<th>İŞLEM</th>':''}
+  </tr></thead><tbody>`;
+
+  if (arizalar.length === 0) {
+    html += `<tr><td colspan="${colspan}"><div class="empty"><div class="empty-icon">✅</div><div class="empty-title">Arıza kaydı yok</div></div></td></tr>`;
+  } else {
+    arizalar.forEach(ar => {
+      const arac = araclar.find(a => a.id === ar.arac_id);
+      const isKademe = (ar.hizmet_yer||'').includes('Kademe');
+      const mal = ar.mal_maliyet || ar.maliyet || 0;
+      const hiz = ar.hizmet_maliyet || 0;
+      html += `<tr onclick="openDetayById('${escape(ar.arac_id)}')" style="cursor:pointer">
+        <td style="font-family:var(--font-mono);font-size:11px;white-space:nowrap">${fmtDate(ar.tarih)}</td>
+        <td style="font-size:11px;color:var(--txt2);white-space:nowrap">${escape(ar.hafta||dateToHafta(ar.tarih)||'—')}</td>
+        <td>${arac ? `<span class="plaka-tag">${escape(arac.plaka)}</span>` : '—'}</td>
+        <td style="white-space:nowrap">${escape(ar.tur||'—')}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;font-size:12px" title="${escape(ar.aciklama||'')}">${escape(ar.aciklama||'—')}</td>
+        <td style="font-size:11px;color:var(--txt2)">${escape(ar.birim||'—')}</td>
+        <td>${ar.hizmet_yer ? `<span class="badge ${isKademe?'b-green':'b-orange'}">${isKademe?'🏭 Kademe':escape(ar.hizmet_yer)}</span>` : '<span style="color:var(--txt3)">—</span>'}</td>
+        <td style="font-family:var(--font-mono);text-align:right;color:var(--org)">${mal>0?mal.toLocaleString('tr-TR'):'—'}</td>
+        <td style="font-family:var(--font-mono);text-align:right;color:var(--ylw)">${hiz>0?hiz.toLocaleString('tr-TR'):'—'}</td>
+        <td><span class="badge ${oncelikCls[ar.oncelik]||'b-gray'}">${ar.oncelik||'—'}</span></td>
+        <td><span class="badge ${durumCls[ar.durum]||'b-gray'}">${ar.durum||'—'}</span></td>
+        ${role==='admin'?`<td onclick="event.stopPropagation()"><div style="display:flex;gap:4px">
+          <button class="btn btn-sec btn-sm" title="Düzenle" onclick="editAriza('${escape(ar.id)}')">✏️</button>
+          <button class="btn btn-danger btn-sm" title="Sil" onclick="confirmDeleteAriza('${escape(ar.id)}')">🗑️</button>
+        </div></td>`:''}
+      </tr>`;
+    });
+  }
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function editAriza(id) {
+  const ar = arizalar.find(a => a.id === id);
+  if (ar) openArizaModal(null, ar);
+}
+
+function confirmDeleteAriza(id) {
+  const ar = arizalar.find(a => a.id === id);
+  const arac = araclar.find(a => a.id === ar?.arac_id);
+  document.getElementById('confirmTitle').textContent = 'Arıza Kaydı Silinsin mi?';
+  document.getElementById('confirmDesc').textContent = `${arac?.plaka||''} — ${(ar?.aciklama||'').substring(0,50)}`;
+  document.getElementById('confirmIcon').textContent = '⚠️';
+  confirmCb = () => {
+    arizalar = arizalar.filter(a => a.id !== id);
+    saveArizalarLocal();
+    updateSidebarInfo();
+    renderPage();
+    showToast('Arıza kaydı silindi');
+  };
+  document.getElementById('confirmOkBtn').onclick = () => { if (confirmCb) confirmCb(); closeConfirm(); };
+  document.getElementById('confirmOv').classList.add('open');
+}
+
+// ── BAKIM ──
+function renderBakim() {
+  let html = `<div class="table-wrap"><div class="tbl-scroll"><table>
+  <thead><tr>
+    <th>TARİH</th><th>PLAKA</th><th>TÜR</th>
+    <th>YAPILAN</th><th>KM</th><th>MALİYET</th><th>SERVİS</th>
+  </tr></thead><tbody>`;
+
+  if (bakimlar.length === 0) {
+    html += `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🛠️</div><div class="empty-title">Bakım kaydı yok</div></div></td></tr>`;
+  } else {
+    bakimlar.forEach(b => {
+      const arac = araclar.find(a => a.id === b.arac_id);
+      html += `<tr>
+        <td style="font-family:var(--font-mono);font-size:11px">${fmtDate(b.tarih)}</td>
+        <td>${arac ? `<span class="plaka-tag">${escape(arac.plaka)}</span>` : '—'}</td>
+        <td><span class="badge b-blue">${escape(b.tur||'—')}</span></td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;font-size:12px">${escape(b.islem||'—')}</td>
+        <td style="font-family:var(--font-mono);font-size:11px">${b.km ? Number(b.km).toLocaleString('tr-TR')+' km' : '—'}</td>
+        <td style="font-weight:600;color:var(--org)">${b.maliyet ? '₺'+Number(b.maliyet).toLocaleString('tr-TR') : '—'}</td>
+        <td style="font-size:12px">${escape(b.servis||'—')}</td>
+      </tr>`;
+    });
+  }
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ═══════════════════════════════════════════════
+// SORT
+// ═══════════════════════════════════════════════
+function doSort(col) {
+  if (sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = true; }
+  renderPage();
+}
+
+// ═══════════════════════════════════════════════
+// DETAY MODAL
+// ═══════════════════════════════════════════════
+function openDetayByPlaka(plaka) {
+  const a = araclar.find(x => x.plaka === plaka);
+  if (a) openDetayById(a.id);
+}
+
+function openDetayById(id) {
+  detayId = id;
+  detayTab = 'bilgi';
+  renderDetayModal();
+  openModal();
+}
+
+function renderDetayModal() {
+  const a = araclar.find(x => x.id === detayId);
+  if (!a) return;
+
+  const ms = dateStatus(a.muayene_bit);
+  const vs = dateStatus(a.vize_bit);
+  const ss = dateStatus(a.sigorta_bit);
+  const ts = dateStatus(a.trafik_bit);
+  const aracArizalar = arizalar.filter(ar => ar.arac_id === detayId);
+  const aracBakimlar = bakimlar.filter(b => b.arac_id === detayId);
+
+  const tabs = [
+    ['bilgi','📋 Bilgi'],
+    ['teknik','🔩 Teknik'],
+    ['vize','📅 Vize/Sigorta'],
+    ['ariza',`🔧 Arıza (${aracArizalar.length})`],
+    ['bakim',`🛠️ Bakım (${aracBakimlar.length})`],
+  ];
+
+  const dotMap = {Aktif:'dot-green',Arızalı:'dot-red',Bakımda:'dot-orange',Pasif:'dot-gray'};
+
+  let body = '';
+
+  if (detayTab === 'bilgi') {
+    body = `<div class="detail-grid">
+      <div class="detail-field" style="grid-column:1/-1">
+        <div class="detail-lbl">Plaka</div>
+        <div class="detail-val big">${escape(a.plaka)}</div>
+      </div>
+      ${df('Kategori', a.kategori)}
+      ${df('Araç Cinsi', a.cins)}
+      ${df('Marka', a.marka)}
+      ${df('Model / Tip', a.tip)}
+      ${df('Model Yılı', a.model_yili)}
+      ${df('Renk', a.renk)}
+      ${df('Yakıt Tipi', a.yakit)}
+      ${df('KM', a.km ? Number(a.km).toLocaleString('tr-TR') + ' km' : '')}
+      ${df('Sürücü / Sorumlu', a.surucu)}
+      ${df('Birim / Müdürlük', a.birim)}
+      <div class="detail-field" style="grid-column:1/-1">
+        <div class="detail-lbl">Notlar</div>
+        <div class="detail-val">${escape(a.notlar||'—')}</div>
+      </div>
+    </div>`;
+  } else if (detayTab === 'teknik') {
+    body = `<div class="detail-grid">
+      ${df('Şasi No', a.sasi_no)}
+      ${df('Motor No', a.motor_no)}
+      ${df('Lastik Ebatı', a.lastik)}
+      ${df('Muayene Başlangıç', fmtDate(a.muayene_bas))}
+    </div>`;
+  } else if (detayTab === 'vize') {
+    body = `<div class="detail-grid">
+      <div class="detail-field">
+        <div class="detail-lbl">Muayene Bitiş</div>
+        <div class="detail-val">${fmtDate(a.muayene_bit)||'—'}</div>
+        <span class="badge ${ms.cls}" style="margin-top:6px;display:inline-block">${ms.text}</span>
+      </div>
+      <div class="detail-field">
+        <div class="detail-lbl">Vize Bitiş</div>
+        <div class="detail-val">${fmtDate(a.vize_bit)||'—'}</div>
+        <span class="badge ${vs.cls}" style="margin-top:6px;display:inline-block">${vs.text}</span>
+      </div>
+      <div class="detail-field">
+        <div class="detail-lbl">Sigorta Bitiş</div>
+        <div class="detail-val">${fmtDate(a.sigorta_bit)||'—'}</div>
+        <span class="badge ${ss.cls}" style="margin-top:6px;display:inline-block">${ss.text}</span>
+      </div>
+      <div class="detail-field">
+        <div class="detail-lbl">Trafik Sig. Bitiş</div>
+        <div class="detail-val">${fmtDate(a.trafik_bit)||'—'}</div>
+        <span class="badge ${ts.cls}" style="margin-top:6px;display:inline-block">${ts.text}</span>
+      </div>
+    </div>`;
+  } else if (detayTab === 'ariza') {
+    body = aracArizalar.length === 0
+      ? `<div class="empty"><div class="empty-icon">✅</div><div class="empty-title">Arıza kaydı yok</div></div>`
+      : aracArizalar.map(ar => {
+          const pc = {Kritik:'b-red',Yüksek:'b-orange',Orta:'b-yellow',Düşük:'b-blue'}[ar.oncelik]||'b-gray';
+          const dc = {'Açık':'b-red','Devam Ediyor':'b-orange','Çözüldü':'b-green'}[ar.durum]||'b-gray';
+          return `<div class="hist-item">
+            <span class="hist-icon">🔧</span>
+            <div class="hist-body">
+              <div class="hist-title">${escape(ar.tur||'—')} <span class="badge ${dc}">${ar.durum}</span> <span class="badge ${pc}">${ar.oncelik}</span></div>
+              <div class="hist-meta">${fmtDate(ar.tarih)}</div>
+              <div class="hist-desc">${escape(ar.aciklama||'')}</div>
+              ${ar.cozum ? `<div class="hist-desc" style="color:var(--grn);margin-top:4px">✅ ${escape(ar.cozum)}</div>` : ''}
+            </div>
+            ${ar.maliyet ? `<div class="hist-cost">₺${Number(ar.maliyet).toLocaleString('tr-TR')}</div>` : ''}
+          </div>`;
+        }).join('');
+  } else if (detayTab === 'bakim') {
+    body = aracBakimlar.length === 0
+      ? `<div class="empty"><div class="empty-icon">🛠️</div><div class="empty-title">Bakım kaydı yok</div></div>`
+      : aracBakimlar.map(b => `<div class="hist-item">
+          <span class="hist-icon">🛠️</span>
+          <div class="hist-body">
+            <div class="hist-title">${escape(b.tur||'—')}</div>
+            <div class="hist-meta">${fmtDate(b.tarih)}${b.km ? ' · ' + Number(b.km).toLocaleString('tr-TR') + ' km' : ''}${b.servis ? ' · ' + escape(b.servis) : ''}</div>
+            <div class="hist-desc">${escape(b.islem||'')}</div>
+          </div>
+          ${b.maliyet ? `<div class="hist-cost">₺${Number(b.maliyet).toLocaleString('tr-TR')}</div>` : ''}
+        </div>`).join('');
+  }
+
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">${escape(a.plaka)}</div>
+        <div style="display:flex;gap:7px;margin-top:5px;flex-wrap:wrap">
+          <span class="status-dot"><span class="dot ${dotMap[a.durum]||'dot-gray'}"></span>${escape(a.durum)}</span>
+          <span class="badge b-blue" style="font-size:9px">${escape(a.kategori)}</span>
+          ${a.marka?`<span style="font-size:12px;color:var(--txt2)">${escape(a.marka)} ${escape(a.model_yili||'')}</span>`:''}
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">${tabs.map(([t,l]) => `<button class="tab-btn ${detayTab===t?'active':''}" onclick="detayTab='${t}';renderDetayModal()">${l}</button>`).join('')}</div>
+      ${body}
+    </div>
+    ${role==='admin'?`<div class="modal-foot">
+      <button class="btn btn-danger btn-sm" onclick="closeModal();confirmDeleteArac('${escape(a.id)}','${escape(a.plaka)}')">🗑️ Sil</button>
+      <button class="btn btn-sec" onclick="openArizaModalForArac('${escape(a.id)}')">+ Arıza</button>
+      <button class="btn btn-sec" onclick="openBakimModalForArac('${escape(a.id)}')">+ Bakım</button>
+      <button class="btn btn-primary" onclick="openAracModal('${escape(a.id)}')">✏️ Düzenle</button>
+    </div>`:''}`;
+}
+
+function df(label, val) {
+  return `<div class="detail-field"><div class="detail-lbl">${label}</div><div class="detail-val">${escape(val||'—')}</div></div>`;
+}
+
+// ═══════════════════════════════════════════════
+// ARAÇ MODAL (Ekle/Düzenle)
+// ═══════════════════════════════════════════════
+function openAracModal(id) {
+  editId = id || null;
+  const a = id ? araclar.find(x => x.id === id) : {};
+  const fd = k => escape(a[k]||'');
+  const fv = k => a[k]||'';
+
+  const cats = Object.keys(CAT_ICONS);
+
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div class="modal-title">${id ? 'ARAÇ DÜZENLE' : 'YENİ ARAÇ'}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-sec">🚗 ARAÇ BİLGİLERİ</div>
+        <div class="form-group">
+          <label>Plaka *</label>
+          <input id="f_plaka" value="${fd('plaka')}" placeholder="20 ABC 123" style="text-transform:uppercase" />
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="f_kategori">
+            <option value="">Seç...</option>
+            ${cats.map(c => `<option value="${c}" ${fv('kategori')===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marka *</label>
+          <input id="f_marka" value="${fd('marka')}" placeholder="Ford, BMW..." />
+        </div>
+        <div class="form-group">
+          <label>Tip / Model</label>
+          <input id="f_tip" value="${fd('tip')}" placeholder="Transit, Cargo..." />
+        </div>
+        <div class="form-group">
+          <label>Model Yılı</label>
+          <input id="f_model_yili" type="number" value="${fd('model_yili')}" placeholder="2020" />
+        </div>
+        <div class="form-group">
+          <label>Renk</label>
+          <input id="f_renk" value="${fd('renk')}" placeholder="Beyaz, Sarı..." />
+        </div>
+        <div class="form-group">
+          <label>Yakıt</label>
+          <select id="f_yakit">
+            <option value="">Seç...</option>
+            ${['Benzin','Dizel','LPG','Elektrik','Hibrit'].map(x => `<option ${fv('yakit')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>KM</label>
+          <input id="f_km" type="number" value="${fd('km')}" placeholder="150000" />
+        </div>
+        <div class="form-group">
+          <label>Durum</label>
+          <select id="f_durum">
+            ${['Aktif','Arızalı','Bakımda','Pasif'].map(x => `<option ${fv('durum')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sürücü / Sorumlu</label>
+          <input id="f_surucu" value="${fd('surucu')}" />
+        </div>
+        <div class="form-group full">
+          <label>Birim / Müdürlük</label>
+          <select id="f_birim">
+            <option value="">Seç...</option>
+            ${MUDURLUKLERI.map(x => `<option value="${x}" ${fv('birim')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="form-sec">🔩 TEKNİK BİLGİLER</div>
+        <div class="form-group full">
+          <label>Şasi No</label>
+          <input id="f_sasi_no" value="${fd('sasi_no')}" />
+        </div>
+        <div class="form-group full">
+          <label>Motor No</label>
+          <input id="f_motor_no" value="${fd('motor_no')}" />
+        </div>
+        <div class="form-group">
+          <label>Lastik Ebatı</label>
+          <input id="f_lastik" value="${fd('lastik')}" placeholder="215/75R17.5" />
+        </div>
+        <div class="form-group">
+          <label>Araç Cinsi</label>
+          <input id="f_cins" value="${fd('cins')}" />
+        </div>
+
+        <div class="form-sec">📅 VİZE & MUAYENE & SİGORTA</div>
+        <div class="form-group">
+          <label>Muayene Başlangıç</label>
+          <input id="f_muayene_bas" type="date" value="${fv('muayene_bas')}" />
+        </div>
+        <div class="form-group">
+          <label>Muayene Bitiş</label>
+          <input id="f_muayene_bit" type="date" value="${fv('muayene_bit')}" />
+        </div>
+        <div class="form-group">
+          <label>Vize Bitiş</label>
+          <input id="f_vize_bit" type="date" value="${fv('vize_bit')}" />
+        </div>
+        <div class="form-group">
+          <label>Sigorta Bitiş</label>
+          <input id="f_sigorta_bit" type="date" value="${fv('sigorta_bit')}" />
+        </div>
+        <div class="form-group">
+          <label>Trafik Sig. Bitiş</label>
+          <input id="f_trafik_bit" type="date" value="${fv('trafik_bit')}" />
+        </div>
+
+        <div class="form-sec">📝 EK BİLGİLER</div>
+        <div class="form-group full">
+          <label>Notlar</label>
+          <textarea id="f_notlar">${escape(a.notlar||'')}</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sec" onclick="closeModal()">İptal</button>
+      <button class="btn btn-primary" onclick="saveArac()">💾 Kaydet</button>
+    </div>`;
+  openModal();
+}
+
+function saveArac() {
+  const plaka = document.getElementById('f_plaka').value.trim().toUpperCase();
+  const marka = document.getElementById('f_marka').value.trim();
+  if (!plaka || !marka) { showToast('Plaka ve marka zorunludur!', 'error'); return; }
+
+  const data = {
+    plaka, marka,
+    kategori: document.getElementById('f_kategori').value,
+    tip: document.getElementById('f_tip').value,
+    model_yili: document.getElementById('f_model_yili').value,
+    renk: document.getElementById('f_renk').value,
+    yakit: document.getElementById('f_yakit').value,
+    km: document.getElementById('f_km').value,
+    durum: document.getElementById('f_durum').value,
+    surucu: document.getElementById('f_surucu').value,
+    birim: document.getElementById('f_birim').value,
+    sasi_no: document.getElementById('f_sasi_no').value,
+    motor_no: document.getElementById('f_motor_no').value,
+    lastik: document.getElementById('f_lastik').value,
+    cins: document.getElementById('f_cins').value,
+    muayene_bas: document.getElementById('f_muayene_bas').value,
+    muayene_bit: document.getElementById('f_muayene_bit').value,
+    vize_bit: document.getElementById('f_vize_bit').value,
+    sigorta_bit: document.getElementById('f_sigorta_bit').value,
+    trafik_bit: document.getElementById('f_trafik_bit').value,
+    notlar: document.getElementById('f_notlar').value,
+  };
+
+  if (editId) {
+    const idx = araclar.findIndex(a => a.id === editId);
+    if (idx >= 0) araclar[idx] = {...araclar[idx], ...data};
+    showToast('Araç güncellendi ✅');
+  } else {
+    araclar.push({...data, id: 'a_' + Date.now()});
+    showToast('Araç eklendi ✅');
+  }
+
+  saveAraclarLocal();
+  updateSidebarInfo();
+  closeModal();
+  renderPage();
+}
+
+function confirmDeleteArac(id, plaka) {
+  document.getElementById('confirmTitle').textContent = 'Araç Silinsin mi?';
+  document.getElementById('confirmDesc').textContent = `${plaka} ve tüm arıza/bakım kayıtları silinecek.`;
+  document.getElementById('confirmIcon').textContent = '⚠️';
+  confirmCb = () => {
+    araclar = araclar.filter(a => a.id !== id);
+    arizalar = arizalar.filter(ar => ar.arac_id !== id);
+    bakimlar = bakimlar.filter(b => b.arac_id !== id);
+    saveAraclarLocal();
+    saveArizalarLocal();
+    saveBakimlarLocal();
+    updateSidebarInfo();
+    renderPage();
+    showToast('Araç silindi');
+  };
+  document.getElementById('confirmOkBtn').onclick = () => { if (confirmCb) confirmCb(); closeConfirm(); };
+  document.getElementById('confirmOv').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOv').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════
+// ARIZA MODAL
+// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+// GROUPED ARAÇ SELECT HELPER
+// ═══════════════════════════════════════════════
+function buildAracSelect(id, selectedVal, valueField = 'id') {
+  // Kategorilere göre grupla, her kategori içinde plakaya göre sırala
+  const cats = {};
+  [...araclar]
+    .sort((a, b) => (a.plaka||'').localeCompare(b.plaka||''))
+    .forEach(a => {
+      const kat = a.kategori || 'Diğer';
+      if (!cats[kat]) cats[kat] = [];
+      cats[kat].push(a);
+    });
+
+  const icon = {
+    'OTOMOBİL':'🚗','KAMYONET':'🚐','İŞ MAKİNESİ':'🏗️','LODER':'🚜',
+    'GRAYDER':'🛤️','EKSKAVATÖR':'⛏️','SİLİNDİR':'🛞',
+    'HAFRİYAT KAMYON':'🚛','TIR-LOBET':'🚚','TANKER':'🛢️',
+    'TRAKTÖR':'🚜','ÇÖP KAMYONU':'🗑️','YOL SÜPÜRME':'🧹',
+    'MOTOSİKLET':'🏍️','OTOBÜS':'🚌'
+  };
+
+  let html = `<select id="${id}" style="background:var(--sur2);border:1px solid var(--brd);border-radius:8px;padding:10px 13px;color:var(--txt);font-size:13px;font-family:var(--font-body);outline:none;width:100%;transition:border-color .2s">
+    <option value="">— Araç seç...</option>`;
+
+  Object.entries(cats).forEach(([kat, list]) => {
+    html += `<optgroup label="${icon[kat]||'🔧'} ${kat} (${list.length} araç)" style="color:var(--txt2);font-size:11px">`;
+    list.forEach(a => {
+      const val = escape(valueField === 'id' ? a.id : a.plaka);
+      const sel = (valueField === 'id' ? a.id === selectedVal : a.plaka === selectedVal) ? 'selected' : '';
+      const label = `${escape(a.plaka)}  ·  ${escape(a.marka||'')}${a.tip ? ' — '+escape(a.tip) : ''}`;
+      html += `<option value="${val}" ${sel}>${label}</option>`;
+    });
+    html += `</optgroup>`;
+  });
+
+  html += `</select>`;
+  return html;
+}
+
+// ═══════════════════════════════════════════════
+// TARİH → HAFTA DÖNÜŞTÜRÜCÜ
+// ═══════════════════════════════════════════════
+function dateToHafta(dateStr) {
+  if (!dateStr) return '';
+  // "2026-04-05" formatını timezone'dan bağımsız parse et
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return '';
+  const yil = parseInt(parts[0]);
+  const ayIdx = parseInt(parts[1]) - 1; // 0-indexed
+  const gun = parseInt(parts[2]);
+  const aylar = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran',
+                  'Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const ay = aylar[ayIdx];
+  let hafta;
+  if (gun <= 7)       hafta = '1. Hafta';
+  else if (gun <= 14) hafta = '2. Hafta';
+  else if (gun <= 21) hafta = '3. Hafta';
+  else                hafta = '4. Hafta';
+  return `${ay} ${hafta} ${yil}`;
+}
+
+// Tarih input değişince hafta alanını güncelle
+function onTarihChange(tarihId, haftaId) {
+  const tarih = document.getElementById(tarihId);
+  const hafta = document.getElementById(haftaId);
+  if (tarih && hafta && tarih.value) {
+    hafta.value = dateToHafta(tarih.value);
+  }
+}
+
+// Plaka seçince araç tipi + birim otomatik doldur
+function onPlakaChange(plakaId, tipId, birimId) {
+  const plaka = document.getElementById(plakaId)?.value;
+  if (!plaka) return;
+  const arac = araclar.find(a => a.plaka === plaka);
+  if (!arac) return;
+  const tipEl = document.getElementById(tipId);
+  const birimEl = document.getElementById(birimId);
+  if (tipEl) tipEl.value = arac.cins || arac.tip || '';
+  if (birimEl) {
+    const birim = arac.birim || '';
+    // birimEl is a select — find matching option
+    const opts = birimEl.options;
+    for (let i = 0; i < opts.length; i++) {
+      if (opts[i].value === birim || opts[i].text === birim) {
+        birimEl.selectedIndex = i; return;
+      }
+    }
+    // If not found, add it
+    if (birim) {
+      const opt = document.createElement('option');
+      opt.value = birim; opt.text = birim; opt.selected = true;
+      birimEl.appendChild(opt);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════
+// RAPOR İNDİRME (HTML → Print/Excel)
+// ═══════════════════════════════════════════════
+function downloadExcelReport() {
+  // Masraf verilerini CSV olarak indir
+  const headers = ['Hafta','Plaka','Araç Tipi','Birim','Yapılan İş','Mal Alım Yeri','Hizmet Alım Yeri','Başlama','Bitiş','Durum','Mal Maliyet (₺)','Hizmet Maliyet (₺)','Toplam (₺)'];
+  const rows = masraflar.map(m => [
+    m.hafta, m.plaka, m.arac_tipi, m.birim,
+    (m.yapilan||'').replace(/,/g,' '),
+    m.mal_yer, m.hizmet_yer,
+    m.bas_tar, m.bit_tar, m.durum,
+    m.mal_maliyet||0, m.hizmet_maliyet||0, m.toplam||0
+  ]);
+
+  // BOM for Turkish characters
+  let csv = '\uFEFF' + headers.join(',') + '\n';
+  rows.forEach(r => { csv += r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',') + '\n'; });
+
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `acipayam_masraf_raporu_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Excel (CSV) indirildi ✅');
+}
+
+function printRapor() {
+  // Rapor sayfasına geç, print dialog aç
+  goPage('rapor');
+  setTimeout(() => window.print(), 600);
+}
+
+function openDownloadMenu() {
+  const existing = document.getElementById('dlMenu');
+  if (existing) { existing.remove(); return; }
+  const menu = document.createElement('div');
+  menu.id = 'dlMenu';
+  menu.style.cssText = `
+    position:fixed;top:58px;right:16px;z-index:300;
+    background:#fff;border:1px solid var(--brd2);border-radius:10px;
+    box-shadow:0 8px 32px rgba(26,79,160,.18);padding:8px;min-width:240px;
+  `;
+  const btnStyle = `display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:none;border:none;border-radius:7px;cursor:pointer;font-size:13px;color:var(--txt);font-family:var(--font-body);text-align:left`;
+  menu.innerHTML = `
+    <div style="padding:6px 10px 8px;font-size:10px;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);border-bottom:1px solid var(--brd);margin-bottom:6px">Rapor İndir</div>
+    <button onclick="downloadWordReport();document.getElementById('dlMenu').remove()" style="${btnStyle}" onmouseover="this.style.background='var(--sur2)'" onmouseout="this.style.background='none'">
+      📄 <span><strong>Word Raporu (.doc)</strong><br><span style="font-size:11px;color:var(--txt2)">Şablonlu masraf raporu</span></span>
+    </button>
+    <button onclick="printRapor();document.getElementById('dlMenu').remove()" style="${btnStyle}" onmouseover="this.style.background='var(--sur2)'" onmouseout="this.style.background='none'">
+      🖨️ <span><strong>Yazdır / PDF</strong><br><span style="font-size:11px;color:var(--txt2)">Rapor sayfasını yazdır</span></span>
+    </button>
+    <button onclick="downloadAracListesi();document.getElementById('dlMenu').remove()" style="${btnStyle}" onmouseover="this.style.background='var(--sur2)'" onmouseout="this.style.background='none'">
+      🚗 <span><strong>Araç Listesi (.csv)</strong><br><span style="font-size:11px;color:var(--txt2)">Tüm araç bilgileri</span></span>
+    </button>
+  `;
+  document.body.appendChild(menu);
+  setTimeout(() => document.addEventListener('click', function h(e) {
+    if (!menu.contains(e.target) && e.target.id !== 'dlBtn') { menu.remove(); document.removeEventListener('click', h); }
+  }), 100);
+}
+
+function downloadWordReport() {
+  const today = new Date().toLocaleDateString('tr-TR', {day:'2-digit', month:'long', year:'numeric'});
+  const fmt = n => Number(n||0).toLocaleString('tr-TR');
+
+  // Masraf istatistikleri
+  const toplam = masraflar.reduce((s,m)=>s+(m.toplam||0),0);
+  const mal    = masraflar.reduce((s,m)=>s+(m.mal_maliyet||0),0);
+  const hiz    = masraflar.reduce((s,m)=>s+(m.hizmet_maliyet||0),0);
+  const kademe = masraflar.filter(m=>(m.hizmet_yer||'').includes('Kademe')).reduce((s,m)=>s+(m.toplam||0),0);
+  const kademePct = toplam>0?Math.round(kademe/toplam*100):0;
+
+  // Araç kategorileri
+  const katSay = {};
+  araclar.forEach(a=>{ katSay[a.kategori]=(katSay[a.kategori]||0)+1; });
+
+  const TH = (t,w='')=>`<th style="background:#1A4FA0;color:#fff;padding:7px 10px;font-size:11px;border:1px solid #1A4FA0;text-align:left;${w?`width:${w};`:''}white-space:nowrap">${t}</th>`;
+  const TD = (t,opts='')=>`<td style="padding:5px 10px;font-size:11px;border:1px solid #D0DAEA;${opts}">${t||'—'}</td>`;
+  const secHeader = t=>`<tr><td colspan="10" style="background:#1A4FA0;color:#fff;font-weight:bold;padding:8px 12px;font-size:13px;letter-spacing:1px">${t}</td></tr>`;
+
+  // Araç listesi — kategoriye göre gruplu
+  const cats = [...new Set(araclar.map(a=>a.kategori))].sort();
+  let aracRows = '';
+  let rowNum = 1;
+  cats.forEach(cat => {
+    const list = araclar.filter(a=>a.kategori===cat).sort((a,b)=>a.plaka.localeCompare(b.plaka));
+    aracRows += `<tr><td colspan="8" style="background:#EAF0FA;color:#1A4FA0;font-weight:bold;padding:5px 10px;font-size:11px;border:1px solid #B8C9DF">${cat} — ${list.length} araç</td></tr>`;
+    list.forEach((a,i)=>{
+      const bg = i%2===0?'#fff':'#f9fbff';
+      aracRows += `<tr style="background:${bg}">
+        ${TD(String(rowNum++),'color:#888;text-align:center')}
+        ${TD(`<b style="color:#1A4FA0">${a.plaka}</b>`)}
+        ${TD(a.marka||'')}
+        ${TD(a.tip||'')}
+        ${TD(a.model_yili||'')}
+        ${TD(a.durum||'')}
+        ${TD(a.birim||'')}
+        ${TD(a.sasi_no||'')}
+      </tr>`;
+    });
+  });
+
+  // Haftalık masraf
+  const byHafta={};
+  masraflar.forEach(m=>{
+    if(!byHafta[m.hafta]) byHafta[m.hafta]={mal:0,hiz:0,kademe:0,toplam:0,kayit:0};
+    byHafta[m.hafta].mal+=(m.mal_maliyet||0);
+    byHafta[m.hafta].hiz+=(m.hizmet_maliyet||0);
+    byHafta[m.hafta].toplam+=(m.toplam||0);
+    byHafta[m.hafta].kayit++;
+    if((m.hizmet_yer||'').includes('Kademe')) byHafta[m.hafta].kademe+=(m.toplam||0);
+  });
+  const haftaRows = Object.entries(byHafta).sort((a,b)=>a[0].localeCompare(b[0])).map(([h,d],i)=>`
+    <tr style="background:${i%2===0?'#fff':'#f9fbff'}">
+      ${TD(`<b style="color:#1A4FA0">${h}</b>`)}
+      ${TD(fmt(d.mal),'text-align:right')}
+      ${TD(fmt(d.hiz),'text-align:right')}
+      ${TD(`<span style="color:#1a7a4a;font-weight:bold">${fmt(d.kademe)}</span>`,'text-align:right')}
+      ${TD(fmt(d.toplam-d.kademe),'text-align:right')}
+      ${TD(`<b>${fmt(d.toplam)}</b>`,'text-align:right')}
+      ${TD(String(d.kayit),'text-align:center')}
+    </tr>`).join('');
+
+  // Araç masraf top listesi
+  const byPlaka={};
+  masraflar.forEach(m=>{
+    if(!byPlaka[m.plaka]) byPlaka[m.plaka]={tip:m.arac_tipi,birim:m.birim,mal:0,hiz:0,toplam:0,kayit:0};
+    byPlaka[m.plaka].mal+=(m.mal_maliyet||0);
+    byPlaka[m.plaka].hiz+=(m.hizmet_maliyet||0);
+    byPlaka[m.plaka].toplam+=(m.toplam||0);
+    byPlaka[m.plaka].kayit++;
+  });
+  const masrafAracRows = Object.entries(byPlaka).sort((a,b)=>b[1].toplam-a[1].toplam).map(([p,d],i)=>`
+    <tr style="background:${i%2===0?'#fff':'#f9fbff'}">
+      ${TD(String(i+1),'text-align:center;color:#888')}
+      ${TD(`<b style="color:#1A4FA0">${p}</b>`)}
+      ${TD(d.tip||'—')}
+      ${TD(d.birim||'—')}
+      ${TD(d.mal>0?fmt(d.mal):'—','text-align:right')}
+      ${TD(d.hiz>0?fmt(d.hiz):'—','text-align:right')}
+      ${TD(`<b>${fmt(d.toplam)}</b>`,'text-align:right;color:#1A4FA0')}
+      ${TD(String(d.kayit),'text-align:center')}
+    </tr>`).join('');
+
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:w="urn:schemas-microsoft-com:office:word"
+  xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; font-size: 11px; margin: 0; color: #1A2535; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+  h2 { font-size: 13px; color: #1A4FA0; margin: 20px 0 6px; border-bottom: 2px solid #1A4FA0; padding-bottom: 4px; }
+  p { margin: 4px 0 10px; font-size: 11px; line-height: 1.5; }
+  .center { text-align: center; }
+  .page { width: 680px; margin: 0 auto; padding: 28px 0; }
+  .header { background: #1A4FA0; color: white; padding: 18px 24px; margin-bottom: 20px; text-align: center; }
+  .header h1 { margin:0; font-size: 18px; letter-spacing: 2px; }
+  .header p { margin: 4px 0 0; color: rgba(255,255,255,.75); font-size: 11px; }
+  .kpi { display: flex; gap: 12px; margin-bottom: 16px; }
+  .kpi-box { flex: 1; background: #EAF0FA; border: 1px solid #D0DAEA; border-radius: 6px; padding: 10px; text-align: center; }
+  .kpi-val { font-size: 18px; font-weight: bold; color: #1A4FA0; }
+  .kpi-lbl { font-size: 10px; color: #4A6080; margin-top: 2px; }
+  .footer { font-size: 9px; color: #aaa; text-align: center; margin-top: 24px; border-top: 1px solid #ddd; padding-top: 8px; }
+  @page { margin: 1.5cm 2cm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <h1>T.C. ACIPAYAM BELEDİYESİ</h1>
+  <p>Fen İşleri Müdürlüğü · Araç Filo Raporu</p>
+  <p>Hazırlanma Tarihi: ${today}</p>
+</div>
+
+<!-- KPI -->
+<table style="border:none;margin-bottom:16px">
+  <tr>
+    <td style="border:none;padding:0 4px 0 0">
+      <div style="background:#EAF0FA;border:1px solid #D0DAEA;padding:10px 14px;text-align:center;border-radius:4px">
+        <div style="font-size:22px;font-weight:bold;color:#1A4FA0">${araclar.length}</div>
+        <div style="font-size:10px;color:#4A6080">Toplam Araç</div>
+      </div>
+    </td>
+    <td style="border:none;padding:0 4px">
+      <div style="background:#EAF0FA;border:1px solid #D0DAEA;padding:10px 14px;text-align:center;border-radius:4px">
+        <div style="font-size:22px;font-weight:bold;color:#1a7a4a">${araclar.filter(a=>a.durum==='Aktif').length}</div>
+        <div style="font-size:10px;color:#4A6080">Operasyonel</div>
+      </div>
+    </td>
+    <td style="border:none;padding:0 4px">
+      <div style="background:#EAF0FA;border:1px solid #D0DAEA;padding:10px 14px;text-align:center;border-radius:4px">
+        <div style="font-size:22px;font-weight:bold;color:#c0392b">${araclar.filter(a=>a.durum!=='Aktif').length}</div>
+        <div style="font-size:10px;color:#4A6080">Hizmet Dışı</div>
+      </div>
+    </td>
+    <td style="border:none;padding:0 4px">
+      <div style="background:#EAF0FA;border:1px solid #D0DAEA;padding:10px 14px;text-align:center;border-radius:4px">
+        <div style="font-size:22px;font-weight:bold;color:#1A4FA0">${fmt(toplam)} ₺</div>
+        <div style="font-size:10px;color:#4A6080">Dönem Masrafı</div>
+      </div>
+    </td>
+    <td style="border:none;padding:0 0 0 4px">
+      <div style="background:#e8f5ee;border:1px solid #b8ddc8;padding:10px 14px;text-align:center;border-radius:4px">
+        <div style="font-size:22px;font-weight:bold;color:#1a7a4a">%${kademePct}</div>
+        <div style="font-size:10px;color:#4A6080">Kademede Yapılan</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<h2>1. ARAÇ LİSTESİ (Kategoriye Göre)</h2>
+<table>
+  <thead><tr>
+    ${TH('#','30px')}${TH('PLAKA','90px')}${TH('MARKA')}${TH('TİP / MODEL')}
+    ${TH('YILI','50px')}${TH('DURUM','60px')}${TH('BİRİM')}${TH('ŞASİ NO')}
+  </tr></thead>
+  <tbody>${aracRows}</tbody>
+  <tfoot><tr>
+    <td colspan="8" style="padding:6px 10px;font-size:11px;border:1px solid #D0DAEA;background:#EAF0FA;font-weight:bold;color:#1A4FA0">
+      TOPLAM: ${araclar.length} araç · ${cats.length} kategori
+    </td>
+  </tr></tfoot>
+</table>
+
+<h2>2. KATEGORİ DAĞILIMI</h2>
+<table>
+  <thead><tr>${TH('KATEGORİ')}${TH('ARAÇ SAYISI','80px')}${TH('ORAN','60px')}</tr></thead>
+  <tbody>
+    ${Object.entries(katSay).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>`
+    <tr style="background:${i%2===0?'#fff':'#f9fbff'}">
+      ${TD(`<b>${k}</b>`)}
+      ${TD(String(v),'text-align:center;font-weight:bold;color:#1A4FA0')}
+      ${TD('%'+Math.round(v/araclar.length*100),'text-align:center')}
+    </tr>`).join('')}
+  </tbody>
+</table>
+
+<h2>3. HAFTALIK MALİYET ÖZETİ (Ocak–Mart 2025)</h2>
+<table>
+  <thead><tr>
+    ${TH('HAFTA')}${TH('MAL ALIM (₺)')}${TH('HİZMET (₺)')}
+    ${TH('KADEME (₺)')}${TH('DIŞ SERVİS (₺)')}${TH('TOPLAM (₺)')}${TH('İŞLEM')}
+  </tr></thead>
+  <tbody>${haftaRows}</tbody>
+  <tfoot><tr style="background:#EAF0FA">
+    ${TD('<b style="color:#1A4FA0">GENEL TOPLAM</b>')}
+    ${TD(`<b>${fmt(mal)}</b>`,'text-align:right')}
+    ${TD(`<b>${fmt(hiz)}</b>`,'text-align:right')}
+    ${TD(`<b style="color:#1a7a4a">${fmt(kademe)}</b>`,'text-align:right')}
+    ${TD(`<b>${fmt(toplam-kademe)}</b>`,'text-align:right')}
+    ${TD(`<b style="color:#1A4FA0">${fmt(toplam)}</b>`,'text-align:right')}
+    ${TD(`<b>${masraflar.length}</b>`,'text-align:center')}
+  </tr></tfoot>
+</table>
+
+<h2>4. ARAÇ BAZLI MALİYET ANALİZİ</h2>
+<table>
+  <thead><tr>
+    ${TH('#','30px')}${TH('PLAKA','85px')}${TH('ARAÇ TİPİ')}${TH('BİRİM')}
+    ${TH('MAL (₺)')}${TH('HİZMET (₺)')}${TH('TOPLAM (₺)')}${TH('İŞLEM','50px')}
+  </tr></thead>
+  <tbody>${masrafAracRows}</tbody>
+</table>
+
+<div class="footer">
+  Bu rapor Acıpayam Belediyesi FİLOTAKİP Sistemi tarafından ${today} tarihinde oluşturulmuştur.
+  Toplam ${araclar.length} araç · ${masraflar.length} masraf işlemi
+</div>
+</div>
+</body></html>`;
+
+  const blob = new Blob(['\ufeff'+html], {type:'application/msword;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `acipayam_filo_raporu_${new Date().toISOString().slice(0,10)}.doc`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Word raporu indirildi ✅');
+}
+function openArizaModal(aracId, editObj) {
+  const today = new Date().toISOString().split('T')[0];
+  const isEdit = !!editObj;
+  const fv = k => editObj ? (editObj[k] || '') : '';
+
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">${isEdit ? 'ARIZA KAYDI DÜZENLE' : 'ARIZA KAYDI EKLE'}</div>
+        ${isEdit ? `<div style="font-size:11px;color:var(--txt2);margin-top:3px;font-family:var(--font-mono)">${fv('tarih')}</div>` : ''}
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="form-sec">🚗 ARAÇ BİLGİSİ</div>
+        <div class="form-group">
+          <label>Araç *</label>
+          ${buildAracSelect('fa_arac', isEdit ? editObj.arac_id : aracId, 'id')}
+        </div>
+        <div class="form-group">
+          <label>Tarih *</label>
+          <input id="fa_tarih" type="date" value="${isEdit ? fv('tarih') : today}" oninput="onTarihChange('fa_tarih','fa_hafta_disp')" />
+        </div>
+        <div class="form-group full" style="background:var(--acc-g);border:1px solid rgba(26,79,160,.2);border-radius:8px;padding:10px 14px">
+          <label style="color:var(--acc)">HAFTA (otomatik)</label>
+          <div id="fa_hafta_disp" style="font-size:15px;font-weight:700;color:var(--acc);margin-top:3px">${dateToHafta(isEdit ? fv('tarih') : today)}</div>
+        </div>
+
+        <div class="form-sec">🔧 ARIZA BİLGİSİ</div>
+        <div class="form-group">
+          <label>Arıza Türü</label>
+          <select id="fa_tur">
+            <option value="">Seç...</option>
+            ${['Motor','Şanzıman','Fren','Elektrik','Süspansiyon','Lastik','Kaporta','Soğutma','Yakıt Sistemi','Hidrolik','Şasi','Diğer'].map(x => `<option ${fv('tur')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Öncelik</label>
+          <select id="fa_oncelik">
+            ${['Düşük','Orta','Yüksek','Kritik'].map(x => `<option ${(fv('oncelik')||'Orta')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Açıklama *</label>
+          <textarea id="fa_aciklama" placeholder="Arıza detayı, nerede ne yapıldı...">${fv('aciklama')}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Durum</label>
+          <select id="fa_durum">
+            ${['Açık','Devam Ediyor','Çözüldü'].map(x => `<option ${(fv('durum')||'Açık')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Birim / Müdürlük</label>
+          <select id="fa_birim">
+            <option value="">Seç...</option>
+            ${MUDURLUKLERI.map(x => `<option value="${x}" ${fv('birim')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="form-sec">💰 MALİYET BİLGİSİ</div>
+        <div class="form-group">
+          <label>Mal Alım Yeri</label>
+          <select id="fa_mal_yer">
+            <option value="">Seç...</option>
+            ${['Acıpayam Sanayi','Denizli Sanayi','Kademe Deposu','Diğer'].map(x => `<option ${fv('mal_yer')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hizmet Alım Yeri</label>
+          <select id="fa_hizmet_yer">
+            <option value="">Seç...</option>
+            ${['Fen İşleri Kademe','Acıpayam Sanayi','Denizli Sanayi','Yetkili Servis','Diğer'].map(x => `<option ${fv('hizmet_yer')===x?'selected':''}>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mal Alım Maliyeti (₺)</label>
+          <input id="fa_mal" type="number" placeholder="0" value="${fv('mal_maliyet')}" oninput="calcArizaToplam()" />
+        </div>
+        <div class="form-group">
+          <label>Hizmet Alım Maliyeti (₺)</label>
+          <input id="fa_hizmet" type="number" placeholder="0" value="${fv('hizmet_maliyet')}" oninput="calcArizaToplam()" />
+        </div>
+        <div class="form-group full" style="background:var(--acc-g);border:1px solid rgba(26,79,160,.2);border-radius:8px;padding:10px 14px">
+          <label style="color:var(--acc)">TOPLAM MALİYET</label>
+          <div id="fa_toplam_disp" style="font-size:22px;font-weight:700;color:var(--acc);margin-top:3px">${((parseFloat(fv('mal_maliyet'))||0)+(parseFloat(fv('hizmet_maliyet'))||0)).toLocaleString('tr-TR')} ₺</div>
+        </div>
+
+        <div class="form-sec">📝 EK BİLGİ</div>
+        <div class="form-group full">
+          <label>Çözüm / Notlar</label>
+          <textarea id="fa_cozum" placeholder="Yapılan işlem, çözüm detayı...">${fv('cozum')}</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sec" onclick="closeModal()">İptal</button>
+      <button class="btn btn-primary" onclick="saveAriza('${isEdit ? editObj.id : ''}')">💾 ${isEdit ? 'Güncelle' : 'Kaydet'}</button>
+    </div>`;
+  openModal();
+}
+
+function calcArizaToplam() {
+  const mal = parseFloat(document.getElementById('fa_mal')?.value) || 0;
+  const hiz = parseFloat(document.getElementById('fa_hizmet')?.value) || 0;
+  const el = document.getElementById('fa_toplam_disp');
+  if (el) el.textContent = (mal + hiz).toLocaleString('tr-TR') + ' ₺';
+}
+
+function openArizaModalForArac(id) {
+  closeModal();
+  setTimeout(() => openArizaModal(id), 200);
+}
+
+function saveAriza(editId) {
+  const arac_id = document.getElementById('fa_arac').value;
+  const aciklama = document.getElementById('fa_aciklama').value.trim();
+  if (!arac_id || !aciklama) { showToast('Araç ve açıklama zorunludur!', 'error'); return; }
+
+  const record = {
+    arac_id,
+    tarih: document.getElementById('fa_tarih').value,
+    hafta: document.getElementById('fa_hafta_disp')?.textContent || dateToHafta(document.getElementById('fa_tarih').value),
+    tur: document.getElementById('fa_tur').value,
+    oncelik: document.getElementById('fa_oncelik').value,
+    aciklama,
+    durum: document.getElementById('fa_durum').value,
+    birim: document.getElementById('fa_birim').value,
+    mal_yer: document.getElementById('fa_mal_yer').value,
+    hizmet_yer: document.getElementById('fa_hizmet_yer').value,
+    mal_maliyet: parseFloat(document.getElementById('fa_mal').value) || 0,
+    hizmet_maliyet: parseFloat(document.getElementById('fa_hizmet').value) || 0,
+    maliyet: (parseFloat(document.getElementById('fa_mal').value)||0) + (parseFloat(document.getElementById('fa_hizmet').value)||0),
+    cozum: document.getElementById('fa_cozum').value,
+  };
+
+  if (editId) {
+    const idx = arizalar.findIndex(a => a.id === editId);
+    if (idx >= 0) arizalar[idx] = { ...arizalar[idx], ...record };
+    showToast('Arıza kaydı güncellendi ✅');
+  } else {
+    arizalar.unshift({ id: 'ar_' + Date.now(), ...record });
+    showToast('Arıza kaydı eklendi ✅');
+  }
+
+  saveArizalarLocal();
+  updateSidebarInfo();
+  closeModal();
+  renderPage();
+}
+
+// ═══════════════════════════════════════════════
+// BAKIM MODAL
+// ═══════════════════════════════════════════════
+function openBakimModal(aracId) {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div class="modal-title">BAKIM KAYDI EKLE</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Araç *</label>
+          ${buildAracSelect('fb_arac', aracId, 'id')}
+        </div>
+        <div class="form-group">
+          <label>Tarih *</label>
+          <input id="fb_tarih" type="date" value="${today}" />
+        </div>
+        <div class="form-group">
+          <label>Bakım Türü *</label>
+          <select id="fb_tur">
+            <option value="">Seç...</option>
+            ${['Periyodik Bakım','Yağ Değişimi','Filtre','Fren Bakımı','Lastik Değişimi','Balata','Akü','Triger Seti','Genel Bakım','Onarım','Diğer'].map(x => `<option>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>KM</label>
+          <input id="fb_km" type="number" placeholder="150000" />
+        </div>
+        <div class="form-group full">
+          <label>Yapılan İşlem</label>
+          <textarea id="fb_islem" placeholder="Yapılan bakım / onarım detayı..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Sonraki Bakım KM</label>
+          <input id="fb_sonraki_km" type="number" placeholder="160000" />
+        </div>
+        <div class="form-group">
+          <label>Maliyet (₺)</label>
+          <input id="fb_maliyet" type="number" placeholder="0" />
+        </div>
+        <div class="form-group full">
+          <label>Servis / Usta</label>
+          <input id="fb_servis" placeholder="Yetkili servis, Kademe..." />
+        </div>
+        <div class="form-group full">
+          <label>Notlar</label>
+          <textarea id="fb_notlar"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sec" onclick="closeModal()">İptal</button>
+      <button class="btn btn-primary" onclick="saveBakim()">💾 Kaydet</button>
+    </div>`;
+  openModal();
+}
+
+function openBakimModalForArac(id) {
+  closeModal();
+  setTimeout(() => openBakimModal(id), 200);
+}
+
+function saveBakim() {
+  const arac_id = document.getElementById('fb_arac').value;
+  const tur = document.getElementById('fb_tur').value;
+  if (!arac_id || !tur) { showToast('Araç ve bakım türü zorunludur!', 'error'); return; }
+
+  bakimlar.unshift({
+    id: 'b_' + Date.now(),
+    arac_id,
+    tarih: document.getElementById('fb_tarih').value,
+    tur,
+    km: document.getElementById('fb_km').value || 0,
+    islem: document.getElementById('fb_islem').value,
+    sonraki_km: document.getElementById('fb_sonraki_km').value || 0,
+    maliyet: document.getElementById('fb_maliyet').value || 0,
+    servis: document.getElementById('fb_servis').value,
+    notlar: document.getElementById('fb_notlar').value,
+  });
+
+  saveBakimlarLocal();
+  closeModal();
+  renderPage();
+  showToast('Bakım kaydı eklendi ✅');
+}
+
+// ═══════════════════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════════════════
+function openModal() {
+  document.getElementById('modalOv').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOv').classList.remove('open');
+}
+
+function handleModalOvClick(e) {
+  if (e.target === document.getElementById('modalOv')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeConfirm(); }
+});
+
+// ═══════════════════════════════════════════════
+// MASRAF VERİSİ (Excel'den aktarıldı - 3 hafta)
+// ═══════════════════════════════════════════════
+const EXCEL_MASRAFLAR = [{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KK 702","arac_tipi":"Çöp Kamyonu-BMC","birim":"Temizlik İşleri Müdr.","yapilan":"Şaft istavrozu ve askısı mal alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":3430.0,"hizmet_maliyet":0,"toplam":3430.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 Y 6340","arac_tipi":"Çöp Kamyonu-Ford","birim":"Temizlik İşleri Müdr.","yapilan":"Kalorifer motor değişimi ve lamba tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":4050.0,"toplam":4050.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KT 642","arac_tipi":"Çöp Kamyonu-Isuzu","birim":"Temizlik İşleri Müdr.","yapilan":"Kutupbaşı ve tamiri ve 2 adet 72 ah akü mal alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":10450.0,"toplam":10450.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 A - BLD 012","arac_tipi":"Kazıcı-Yükleyici-MST","birim":"Fen İşleri Müdr.","yapilan":"Çeker tamiri ve lamba tamir hizmet alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":3100.0,"toplam":3100.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 A - BLD 006","arac_tipi":"Kazıcı-Yükleyici-JCB","birim":"Fen İşleri Müdr.","yapilan":"Hararet müşürü ve hararet arızası tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":3500.0,"toplam":3500.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KL 911","arac_tipi":"Traktör","birim":"Temizlik İşleri Müdr.","yapilan":"Marş ve lamba tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":2750.0,"toplam":2750.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KN 501","arac_tipi":"Kamyonet","birim":"Temizlik İşleri Müdr.","yapilan":"Depo kaynak yapımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":1800.0,"toplam":1800.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 ADK 953","arac_tipi":"Kamyonet","birim":"Temizlik İşleri Müdr.","yapilan":"Ayna kapağı,akü şarj,lamba tamiri ve işcilik","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":2500.0,"toplam":2500.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 A- BLD 002","arac_tipi":"Kazıcı-Yükleyici-JCB","birim":"Fen İşleri Müdr.","yapilan":"Marş ve tesisat tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":2500.0,"toplam":2500.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KD 110","arac_tipi":"Kamyon-İtfaiye","birim":"Fen İşleri Müdr.","yapilan":"Kabin hava tabancası alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":650.0,"hizmet_maliyet":0,"toplam":650.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KL106","arac_tipi":"Kamyonet","birim":"Fen İşleri Müdr.","yapilan":"12*850 kayış mal alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":145.0,"hizmet_maliyet":0,"toplam":145.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 Y 0987","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Marş ve kontak tamiri,akson tamir takımı paso yatağı açma hizmet alımı ve3/8 cıvata somunlu,vites kolu rot başı,akson bilyası,akson tamir takımı mal alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":5700.0,"hizmet_maliyet":2400.0,"toplam":8100.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KZ 901","arac_tipi":"Tır","birim":"Fen İşleri Müdr.","yapilan":"Komple sinyal,mazot depo kapağı,çamurluk ve kelepçesi ve işcilik,spiral borusu değişimi ve işcilik hizmet alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":2000.0,"hizmet_maliyet":5050.0,"toplam":7050.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KT 230","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"3.15.80-R 22.5 çeker lastik alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":29150.0,"hizmet_maliyet":0,"toplam":29150.0},{"hafta":"Şubat 2. Hafta 2025","plaka":"20 KK 126","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Komprösör kapak tamir takımı alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":700.0,"hizmet_maliyet":0,"toplam":700.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A - BLD 017","arac_tipi":"Paletli Ekskavatör-Sumitomo","birim":"Fen İşleri Müdr.","yapilan":"Hidrolik Hortumu Basımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":2900.0,"toplam":2900.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KP 440","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"ASB özel Civata,somun alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":650.0,"toplam":650.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 ADV 653","arac_tipi":"Çöp Kamyonu-Ford","birim":"Temizlik İşleri Müdr.","yapilan":"2 Tk. Dsk Balata","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":6000.0,"hizmet_maliyet":0.0,"toplam":6000.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 PV 899","arac_tipi":"Çöp Kamyonu-Iveco","birim":"Temizlik İşleri Müdr.","yapilan":"Hidrolik Hortumu Basımı,Kapı Fitil montajı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":1650.0,"toplam":1650.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 Y 7502","arac_tipi":"Çöp Kamyonu-Ford","birim":"Temizlik İşleri Müdr.","yapilan":"İmdatlı Fren Körük Alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":2500.0,"hizmet_maliyet":0.0,"toplam":2500.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KZ 078","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Fren Testi,Lamba değişimi","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":1550.0,"toplam":1550.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A - BLD 014","arac_tipi":"Yükleyici-CAT","birim":"Fen İşleri Müdr.","yapilan":"Şaft ıstavroz, kep alımı","mal_yer":"Denizli Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":3340.0,"hizmet_maliyet":0.0,"toplam":3340.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KT 064","arac_tipi":"Kamyon-Akaryakıt Tankeri","birim":"Fen İşleri Müdr.","yapilan":"Kontak Anahtar alımı ve onarımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":1900.0,"hizmet_maliyet":1250.0,"toplam":3150.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A - BLD 005","arac_tipi":"Kazıcı-Yükleyici-JCB","birim":"Fen İşleri Müdr.","yapilan":"Hidrolik Piston Tamir kiti,ayna alımı,Kapı Amortisör alımı","mal_yer":"Denizli Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":4900.0,"hizmet_maliyet":0.0,"toplam":4900.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KK 956","arac_tipi":"Çöp Kamyonu-BMC","birim":"Temizlik İşleri Müdr.","yapilan":"Cıvata alımı, Rulman, teker keçesi, fren balata montajı,şaft ıstavrozu","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":5150.0,"hizmet_maliyet":0.0,"toplam":5150.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KA 001","arac_tipi":"Otomobil","birim":"Belediye Başkanlık","yapilan":"Lastik Tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":300.0,"toplam":300.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KK 105","arac_tipi":"Otomobil","birim":"Belediye Başkanlık","yapilan":"Rot Ayarı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":400.0,"toplam":400.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KU 329","arac_tipi":"Çöp Kamyonu-Isuzu","birim":"Temizlik İşleri Müdr.","yapilan":"Kalorifer Petek alımı,egzoz kaynak,antifreeze ilave","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":1330.0,"hizmet_maliyet":3800.0,"toplam":5130.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KR 130","arac_tipi":"Çöp Kamyonu-Ford","birim":"Temizlik İşleri Müdr.","yapilan":"Lamba Tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":300.0,"toplam":300.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KY 142","arac_tipi":"Yer Süpürge Aracı-Iveco","birim":"Temizlik İşleri Müdr.","yapilan":"Komut düğme takılması","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":1000.0,"toplam":1000.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KU 902","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Lamba Tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":1600.0,"toplam":1600.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A - BLD 004","arac_tipi":"Kazıcı-Yükleyici-JCB","birim":"Fen İşleri Müdr.","yapilan":"Marş Dinamo Tamiri,akü takviyesi","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":3825.0,"toplam":3825.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 Y 7449","arac_tipi":"Kamyonet","birim":"Fen İşleri Müdr.","yapilan":"Marş Dinamo Tamiri, Marş Dişli değişimi","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":1950.0,"toplam":1950.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A- BLD 002","arac_tipi":"Kazıcı-Yükleyici-JCB","birim":"Fen İşleri Müdr.","yapilan":"Klima Kompresör Pule kayış,rulman değişimi","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":2400.0,"toplam":2400.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 A - BLD 012","arac_tipi":"Kazıcı-Yükleyici-MST","birim":"Fen İşleri Müdr.","yapilan":"Akü Takviye,Akü şarj hizmet alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":575.0,"toplam":575.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KL106","arac_tipi":"Kamyonet","birim":"Fen İşleri Müdr.","yapilan":"Elektrik sigorta değişimi","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":800.0,"toplam":800.0},{"hafta":"Ocak 4. Hafta 2025","plaka":"20 KL 030","arac_tipi":"Otobüs-Iveco","birim":"Fen İşleri Müdr.","yapilan":"Akü şarj","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0.0,"hizmet_maliyet":400.0,"toplam":400.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KH 642","arac_tipi":"Çöp Kamyonu-Iveco","birim":"Temizlik İşleri Müdr.","yapilan":"Komut düğmesinde kopukluk ve kısa devre arızası","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":800.0,"toplam":800.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KK 105","arac_tipi":"Otomobil","birim":"Belediye Başkanlık","yapilan":"Vize hazırlığı ampul ve lamba tamiri hizmet alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":350.0,"toplam":350.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KH 842","arac_tipi":"Çöp Kamyonu-Iveco","birim":"Temizlik İşleri Müdr.","yapilan":"Ampul,flaşör,geri vites kabloları ve lamba tamiri,7.50.16 çeker lastik alımı 2 adet,fren test hizmet alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":6400.0,"hizmet_maliyet":2400.0,"toplam":8800.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 AGJ 346","arac_tipi":"Otomobil","birim":"Temizlik İşleri Müdr.","yapilan":"60 ah akü alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":4500.0,"toplam":4500.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KR 130","arac_tipi":"Çöp Kamyonu-Ford","birim":"Temizlik İşleri Müdr.","yapilan":"Kilometre teli ve geri vites müşürü alımı ve değişimi arka lamba tamiri,marş dinamo tamiri ampul ve kollektör burç değişimleri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":3750.0,"hizmet_maliyet":5000.0,"toplam":8750.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KD 110","arac_tipi":"Kamyon-İtfaiye","birim":"Fen İşleri Müdr.","yapilan":"Hararet müşürü alımı ve tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":1500.0,"toplam":1500.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 ZL 004","arac_tipi":"Otomobil","birim":"Fen İşleri Müdr.","yapilan":"Cam düğmesi tamiri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":450.0,"toplam":450.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KT 230","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Ara otomatik,2 metre kablo, marşa ara otomatik bağlanıp güçlendirici role takılma işleri","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":1400.0,"toplam":1400.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KU 668","arac_tipi":"Hafriyat Kamyonu","birim":"Fen İşleri Müdr.","yapilan":"Sigorta, takım silecek, takviye arızası giderildi ve tesisat tamiri yapımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":1650.0,"toplam":1650.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KY 142","arac_tipi":"Yer Süpürge Aracı-Iveco","birim":"Temizlik İşleri Müdr.","yapilan":"Yolda kalan araç hava yaptı gidildi ve çalıştırıldı.","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":0,"hizmet_maliyet":550.0,"toplam":550.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 A - BLD 015","arac_tipi":"GREYDER-CHMP","birim":"Fen İşleri Müdr.","yapilan":"Müşür rekor yapımı, 5 metrelik hararet saati alımı ve bağlanması","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Acıpayam Sanayi","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":1900.0,"hizmet_maliyet":2300.0,"toplam":4200.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 KE 440","arac_tipi":"Hafriyat Kamyonu-BMC","birim":"Fen İşleri Müdr.","yapilan":"Fren test ve 2 adet tozluk alımı","mal_yer":"Acıpayam Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":1000.0,"hizmet_maliyet":700.0,"toplam":1700.0},{"hafta":"Mart 4. Hafta 2025","plaka":"20 A - BLD 014","arac_tipi":"Yükleyici-CAT","birim":"Fen İşleri Müdr.","yapilan":"Motor çalışma saati ve gres pompa hortumu mal alımı","mal_yer":"Denizli Sanayi","hizmet_yer":"Fen İşleri Kademe","bas_tar":"2024-12-16","bit_tar":"2024-12-17","durum":"Tamamlandı","mal_maliyet":9570.0,"hizmet_maliyet":0,"toplam":9570.0}];
+
+let masraflar = [];
+let masrafSearch = '';
+let masrafHaftaFilter = '';
+let masrafPlaka = '';
+
+function loadMasrafLocal() {
+  const saved = localStorage.getItem('ft_masraflar');
+  const parsed = saved ? JSON.parse(saved) : null;
+  if (parsed && parsed.length > 0) {
+    masraflar = parsed;
+  } else {
+    masraflar = EXCEL_MASRAFLAR.map((m, i) => ({...m, id: 'm_' + i}));
+    saveMasraflarLocal();
+  }
+}
+
+function saveMasraflarLocal() {
+  localStorage.setItem('ft_masraflar', JSON.stringify(masraflar));
+}
+
+// ── MASRAF RENDER ──
+function renderMasraf() {
+  const haftalar = [...new Set(masraflar.map(m => m.hafta))].sort();
+  const plakalar = [...new Set(masraflar.map(m => m.plaka))].filter(Boolean).sort();
+
+  const filtered = masraflar.filter(m => {
+    const q = masrafSearch.toLowerCase();
+    const matchQ = !q || m.plaka.toLowerCase().includes(q) || (m.yapilan||'').toLowerCase().includes(q) || (m.arac_tipi||'').toLowerCase().includes(q);
+    const matchH = !masrafHaftaFilter || m.hafta === masrafHaftaFilter;
+    const matchP = !masrafPlaka || m.plaka === masrafPlaka;
+    return matchQ && matchH && matchP;
+  });
+
+  const topMal = filtered.reduce((s, m) => s + (m.mal_maliyet||0), 0);
+  const topHizmet = filtered.reduce((s, m) => s + (m.hizmet_maliyet||0), 0);
+  const topToplam = filtered.reduce((s, m) => s + (m.toplam||0), 0);
+  const kademe = filtered.filter(m => (m.hizmet_yer||'').includes('Kademe')).reduce((s,m)=>s+(m.toplam||0),0);
+  const disSer = topToplam - kademe;
+
+  let html = `
+  <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="stat-card sc-blue">
+      <div class="stat-icon">💸</div>
+      <div class="stat-val sv-blue" style="font-size:22px">${topToplam.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Toplam Masraf</div>
+      <div class="stat-sub">${filtered.length} işlem</div>
+    </div>
+    <div class="stat-card sc-orange">
+      <div class="stat-icon">🛒</div>
+      <div class="stat-val sv-orange" style="font-size:22px">${topMal.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Mal Alım</div>
+    </div>
+    <div class="stat-card sc-yellow">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-val sv-yellow" style="font-size:22px">${topHizmet.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Hizmet Alım</div>
+    </div>
+    <div class="stat-card sc-green">
+      <div class="stat-icon">🏭</div>
+      <div class="stat-val sv-green" style="font-size:22px">${kademe.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Kademede Yapılan</div>
+    </div>
+    <div class="stat-card sc-red">
+      <div class="stat-icon">🏪</div>
+      <div class="stat-val sv-red" style="font-size:22px">${disSer.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Dış Servis</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Plaka, yapılan iş ara..." value="${escape(masrafSearch)}" oninput="masrafSearch=this.value;renderPage()" />
+      </div>
+      <select class="fsel" onchange="masrafHaftaFilter=this.value;renderPage()">
+        <option value="">Tüm Haftalar</option>
+        ${haftalar.map(h => `<option value="${escape(h)}" ${masrafHaftaFilter===h?'selected':''}>${escape(h)}</option>`).join('')}
+      </select>
+      <select class="fsel" onchange="masrafPlaka=this.value;renderPage()">
+        <option value="">Tüm Plakalar</option>
+        ${plakalar.map(p => `<option value="${escape(p)}" ${masrafPlaka===p?'selected':''}>${escape(p)}</option>`).join('')}
+      </select>
+      <span class="badge b-blue">${filtered.length} kayıt</span>
+    </div>
+    <div class="tbl-scroll"><table>
+    <thead><tr>
+      <th>HAFTA / TARİH</th>
+      <th>PLAKA</th>
+      <th>ARAÇ TİPİ</th>
+      <th>BİRİM</th>
+      <th>YAPILAN İŞ</th>
+      <th>MAL YERİ</th>
+      <th>HİZMET YERİ</th>
+      <th style="text-align:right">MAL (₺)</th>
+      <th style="text-align:right">HİZMET (₺)</th>
+      <th style="text-align:right">TOPLAM (₺)</th>
+      <th>DURUM</th>
+      ${role==='admin'?'<th>İŞLEM</th>':''}
+    </tr></thead>
+    <tbody>`;
+
+  if (filtered.length === 0) {
+    html += `<tr><td colspan="12"><div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">Kayıt bulunamadı</div></div></td></tr>`;
+  } else {
+    filtered.forEach(m => {
+      const isKademe = (m.hizmet_yer||'').includes('Kademe');
+      const hizmetBadge = isKademe
+        ? `<span class="badge b-green">🏭 Kademe</span>`
+        : `<span class="badge b-orange">🏪 ${escape(m.hizmet_yer||'—')}</span>`;
+      html += `<tr onclick="openMasrafDetay('${escape(m.id)}')">
+        <td style="font-family:var(--font-mono);font-size:10px;color:var(--txt2)">${escape(m.hafta)}</td>
+        <td><span class="plaka-tag">${escape(m.plaka)}</span></td>
+        <td style="font-size:12px">${escape(m.arac_tipi||'—')}</td>
+        <td style="font-size:11px;color:var(--txt2)">${escape(m.birim||'—')}</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;font-size:12px" title="${escape(m.yapilan)}">${escape(m.yapilan||'—')}</td>
+        <td style="font-size:11px">${escape(m.mal_yer||'—')}</td>
+        <td>${hizmetBadge}</td>
+        <td style="text-align:right;font-family:var(--font-mono);color:${m.mal_maliyet>0?'var(--org)':'var(--txt3)'}">${m.mal_maliyet>0?m.mal_maliyet.toLocaleString('tr-TR'):'—'}</td>
+        <td style="text-align:right;font-family:var(--font-mono);color:${m.hizmet_maliyet>0?'var(--ylw)':'var(--txt3)'}">${m.hizmet_maliyet>0?m.hizmet_maliyet.toLocaleString('tr-TR'):'—'}</td>
+        <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--acc2)">${(m.toplam||0).toLocaleString('tr-TR')}</td>
+        <td><span class="badge ${m.durum==='Tamamlandı'?'b-green':'b-yellow'}">${escape(m.durum||'—')}</span></td>
+        ${role==='admin'?`<td onclick="event.stopPropagation()">
+          <button class="btn btn-danger btn-sm" onclick="confirmDeleteMasraf('${escape(m.id)}')">🗑️</button>
+        </td>`:''}
+      </tr>`;
+    });
+  }
+
+  // Toplam satırı
+  html += `<tr style="background:var(--sur2);border-top:2px solid var(--brd2)">
+    <td colspan="7" style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--txt2)">TOPLAM (${filtered.length} İŞLEM)</td>
+    <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--org)">${topMal.toLocaleString('tr-TR')}</td>
+    <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--ylw)">${topHizmet.toLocaleString('tr-TR')}</td>
+    <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--acc2)">${topToplam.toLocaleString('tr-TR')}</td>
+    <td colspan="${role==='admin'?'2':'1'}"></td>
+  </tr>`;
+
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+// ── MASRAF DETAY MODAL ──
+function openMasrafDetay(id) {
+  const m = masraflar.find(x => x.id === id);
+  if (!m) return;
+  const isKademe = (m.hizmet_yer||'').includes('Kademe');
+
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">${escape(m.plaka)} — Masraf Detayı</div>
+        <div style="margin-top:4px;color:var(--txt2);font-size:12px;font-family:var(--font-mono)">${escape(m.hafta)}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div class="detail-field" style="grid-column:1/-1">
+          <div class="detail-lbl">Yapılan İş</div>
+          <div class="detail-val" style="white-space:normal;line-height:1.5">${escape(m.yapilan||'—')}</div>
+        </div>
+        ${df('Araç Plaka', m.plaka)}
+        ${df('Araç Tipi', m.arac_tipi)}
+        ${df('Birim / Müdürlük', m.birim)}
+        ${df('Başlama Tarihi', fmtDate(m.bas_tar))}
+        ${df('Bitiş Tarihi', fmtDate(m.bit_tar))}
+        <div class="detail-field">
+          <div class="detail-lbl">Mal Alım Yeri</div>
+          <div class="detail-val">${escape(m.mal_yer||'—')}</div>
+        </div>
+        <div class="detail-field">
+          <div class="detail-lbl">Hizmet Alım Yeri</div>
+          <div class="detail-val">${isKademe ? '🏭 ' : '🏪 '}${escape(m.hizmet_yer||'—')}</div>
+          ${isKademe ? '<span class="badge b-green" style="margin-top:5px;display:inline-block">Kademede Yapıldı</span>' : ''}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px">
+        <div style="background:var(--org-b);border:1px solid rgba(255,140,66,.3);border-radius:9px;padding:14px;text-align:center">
+          <div style="font-size:10px;color:var(--txt3);font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Mal Alım</div>
+          <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--org)">${(m.mal_maliyet||0).toLocaleString('tr-TR')} ₺</div>
+        </div>
+        <div style="background:var(--ylw-b);border:1px solid rgba(245,197,24,.3);border-radius:9px;padding:14px;text-align:center">
+          <div style="font-size:10px;color:var(--txt3);font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Hizmet Alım</div>
+          <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--ylw)">${(m.hizmet_maliyet||0).toLocaleString('tr-TR')} ₺</div>
+        </div>
+        <div style="background:var(--acc-g);border:1px solid rgba(29,106,255,.3);border-radius:9px;padding:14px;text-align:center">
+          <div style="font-size:10px;color:var(--txt3);font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Toplam</div>
+          <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--acc2)">${(m.toplam||0).toLocaleString('tr-TR')} ₺</div>
+        </div>
+      </div>
+    </div>`;
+  openModal();
+}
+
+// ── MASRAF EKLE MODAL ──
+function openMasrafModal() {
+  const haftalar = [...new Set(masraflar.map(m => m.hafta))].sort();
+  const today = new Date().toISOString().split('T')[0];
+
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-hdr">
+      <div class="modal-title">YENİ MASRAF KAYDI</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-sec">🔧 MASRAF BİLGİLERİ</div>
+        <div class="form-group">
+          <label>Araç Plaka *</label>
+          <div onchange="onPlakaChange('fm_plaka','fm_arac_tipi','fm_birim')">
+            ${buildAracSelect('fm_plaka', null, 'plaka')}
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Başlama Tarihi → Hafta</label>
+          <input id="fm_bas" type="date" value="${today}" oninput="onTarihChange('fm_bas','fm_hafta')" />
+        </div>
+        <div class="form-group">
+          <label>Hafta / Dönem * (tarihe göre otomatik)</label>
+          <input id="fm_hafta" value="${dateToHafta(today)}" placeholder="Ocak 1. Hafta 2025" list="hafta_list" />
+          <datalist id="hafta_list">${haftalar.map(h=>`<option>${h}</option>`).join('')}</datalist>
+        </div>
+        <div class="form-group full">
+          <label>Yapılan İş *</label>
+          <textarea id="fm_yapilan" placeholder="Yapılan bakım / onarım / alım detayı..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Araç Tipi</label>
+          <input id="fm_arac_tipi" placeholder="Çöp Kamyonu-BMC..." />
+        </div>
+        <div class="form-group">
+          <label>Birim / Müdürlük</label>
+          <select id="fm_birim">
+            <option value="">Seç...</option>
+            ${MUDURLUKLERI.map(x=>`<option>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mal Alım Yeri</label>
+          <select id="fm_mal_yer">
+            <option value="">Seç...</option>
+            ${['Acıpayam Sanayi','Denizli Sanayi','Diğer'].map(x=>`<option>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hizmet Alım Yeri</label>
+          <select id="fm_hizmet_yer">
+            <option value="">Seç...</option>
+            ${['Fen İşleri Kademe','Acıpayam Sanayi','Denizli Sanayi','Diğer'].map(x=>`<option>${x}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-sec">💰 MALİYET BİLGİLERİ</div>
+        <div class="form-group">
+          <label>Mal Alım Maliyeti (₺)</label>
+          <input id="fm_mal" type="number" placeholder="0" oninput="updateMasrafToplam()" />
+        </div>
+        <div class="form-group">
+          <label>Hizmet Alım Maliyeti (₺)</label>
+          <input id="fm_hizmet" type="number" placeholder="0" oninput="updateMasrafToplam()" />
+        </div>
+        <div class="form-group full" style="background:var(--acc-g);border:1px solid rgba(29,106,255,.2);border-radius:9px;padding:12px">
+          <label style="color:var(--acc2)">TOPLAM MALİYET</label>
+          <div id="fm_toplam_display" style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--acc2);margin-top:4px">0 ₺</div>
+        </div>
+        <div class="form-group">
+          <label>Bitiş Tarihi</label>
+          <input id="fm_bit" type="date" value="${today}" />
+        </div>
+        <div class="form-group">
+          <label>Durum</label>
+          <select id="fm_durum">
+            <option>Tamamlandı</option>
+            <option>Devam Ediyor</option>
+            <option>Beklemede</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sec" onclick="closeModal()">İptal</button>
+      <button class="btn btn-primary" onclick="saveMasraf()">💾 Kaydet</button>
+    </div>`;
+  openModal();
+}
+
+function updateMasrafToplam() {
+  const mal = parseFloat(document.getElementById('fm_mal').value) || 0;
+  const hiz = parseFloat(document.getElementById('fm_hizmet').value) || 0;
+  document.getElementById('fm_toplam_display').textContent = (mal + hiz).toLocaleString('tr-TR') + ' ₺';
+}
+
+function saveMasraf() {
+  const plaka = document.getElementById('fm_plaka').value;
+  const yapilan = document.getElementById('fm_yapilan').value.trim();
+  const hafta = document.getElementById('fm_hafta').value.trim();
+  if (!plaka || !yapilan || !hafta) { showToast('Plaka, hafta ve yapılan iş zorunludur!', 'error'); return; }
+
+  const mal = parseFloat(document.getElementById('fm_mal').value) || 0;
+  const hiz = parseFloat(document.getElementById('fm_hizmet').value) || 0;
+  const arac = araclar.find(a => a.plaka === plaka);
+
+  masraflar.unshift({
+    id: 'm_' + Date.now(),
+    hafta,
+    plaka,
+    arac_tipi: document.getElementById('fm_arac_tipi').value || (arac ? arac.cins : ''),
+    birim: document.getElementById('fm_birim').value,
+    yapilan,
+    mal_yer: document.getElementById('fm_mal_yer').value,
+    hizmet_yer: document.getElementById('fm_hizmet_yer').value,
+    bas_tar: document.getElementById('fm_bas').value,
+    bit_tar: document.getElementById('fm_bit').value,
+    durum: document.getElementById('fm_durum').value,
+    mal_maliyet: mal,
+    hizmet_maliyet: hiz,
+    toplam: mal + hiz,
+  });
+
+  saveMasraflarLocal();
+  closeModal();
+  renderPage();
+  showToast('Masraf kaydı eklendi ✅');
+}
+
+function confirmDeleteMasraf(id) {
+  const m = masraflar.find(x => x.id === id);
+  document.getElementById('confirmTitle').textContent = 'Masraf Silinsin mi?';
+  document.getElementById('confirmDesc').textContent = `${m?.plaka} — ${(m?.yapilan||'').substring(0,40)}...`;
+  document.getElementById('confirmIcon').textContent = '⚠️';
+  confirmCb = () => {
+    masraflar = masraflar.filter(x => x.id !== id);
+    saveMasraflarLocal();
+    renderPage();
+    showToast('Masraf silindi');
+  };
+  document.getElementById('confirmOkBtn').onclick = () => { if (confirmCb) confirmCb(); closeConfirm(); };
+  document.getElementById('confirmOv').classList.add('open');
+}
+
+// ═══════════════════════════════════════════════
+// ÖZET & ANALİZ SAYFASI
+// ═══════════════════════════════════════════════
+function renderRapor() {
+  const fmt = n => Number(n||0).toLocaleString('tr-TR');
+
+  // Masraf hesaplamaları
+  const byPlaka = {};
+  masraflar.forEach(m => {
+    if (!byPlaka[m.plaka]) byPlaka[m.plaka] = {plaka:m.plaka, arac_tipi:m.arac_tipi, birim:m.birim, toplam:0, kayit:0, kademe:0, dis:0, mal:0, hiz:0};
+    byPlaka[m.plaka].toplam += (m.toplam||0);
+    byPlaka[m.plaka].kayit++;
+    byPlaka[m.plaka].mal += (m.mal_maliyet||0);
+    byPlaka[m.plaka].hiz += (m.hizmet_maliyet||0);
+    if ((m.hizmet_yer||'').includes('Kademe')) byPlaka[m.plaka].kademe += (m.toplam||0);
+    else byPlaka[m.plaka].dis += (m.toplam||0);
+  });
+  const plakaList = Object.values(byPlaka).sort((a,b)=>b.toplam-a.toplam);
+
+  const byHafta = {};
+  masraflar.forEach(m => {
+    if (!byHafta[m.hafta]) byHafta[m.hafta] = {hafta:m.hafta, toplam:0, kayit:0, mal:0, hiz:0, kademe:0};
+    byHafta[m.hafta].toplam += (m.toplam||0);
+    byHafta[m.hafta].kayit++;
+    byHafta[m.hafta].mal += (m.mal_maliyet||0);
+    byHafta[m.hafta].hiz += (m.hizmet_maliyet||0);
+    if ((m.hizmet_yer||'').includes('Kademe')) byHafta[m.hafta].kademe += (m.toplam||0);
+  });
+  const haftaList = Object.values(byHafta).sort((a,b)=>a.hafta.localeCompare(b.hafta));
+
+  const topKademe = masraflar.filter(m=>(m.hizmet_yer||'').includes('Kademe')).reduce((s,m)=>s+(m.toplam||0),0);
+  const topMal = masraflar.reduce((s,m)=>s+(m.mal_maliyet||0),0);
+  const topHiz = masraflar.reduce((s,m)=>s+(m.hizmet_maliyet||0),0);
+  const topGenel = masraflar.reduce((s,m)=>s+(m.toplam||0),0);
+  const kademePct = topGenel>0?Math.round(topKademe/topGenel*100):0;
+
+  // Arıza analizleri
+  const arizaByPlaka = {};
+  arizalar.forEach(ar => {
+    const arac = araclar.find(a=>a.id===ar.arac_id);
+    const p = arac?.plaka || '?';
+    if (!arizaByPlaka[p]) arizaByPlaka[p] = {plaka:p, birim:arac?.birim||ar.birim||'', adet:0, cozulen:0, maliyet:0, haftalar:new Set()};
+    arizaByPlaka[p].adet++;
+    if (ar.durum==='Çözüldü') arizaByPlaka[p].cozulen++;
+    arizaByPlaka[p].maliyet += (ar.maliyet||ar.mal_maliyet||0)+(ar.hizmet_maliyet||0);
+    if (ar.hafta) arizaByPlaka[p].haftalar.add(ar.hafta);
+  });
+  const arizaPlakaList = Object.values(arizaByPlaka).sort((a,b)=>b.adet-a.adet);
+
+  // Arıza türü dağılımı
+  const arizaTur = {};
+  arizalar.forEach(ar => { const t=ar.tur||'Diğer'; arizaTur[t]=(arizaTur[t]||0)+1; });
+  const turList = Object.entries(arizaTur).sort((a,b)=>b[1]-a[1]);
+  const turTotal = arizalar.length;
+
+  // Birim arıza
+  const arizaBirim = {};
+  arizalar.forEach(ar => {
+    const arac = araclar.find(a=>a.id===ar.arac_id);
+    const b = arac?.birim || ar.birim || 'Belirtilmemiş';
+    arizaBirim[b]=(arizaBirim[b]||0)+1;
+  });
+
+  return `
+  <!-- ÖZET KPI -->
+  <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:14px">
+    <div class="stat-card sc-blue">
+      <div class="stat-icon">💰</div>
+      <div class="stat-val sv-blue" style="font-size:18px">${topGenel.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Toplam Masraf</div>
+      <div class="stat-sub">${masraflar.length} işlem</div>
+    </div>
+    <div class="stat-card sc-orange">
+      <div class="stat-icon">🛒</div>
+      <div class="stat-val sv-orange" style="font-size:18px">${topMal.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Mal Alım</div>
+      <div class="stat-sub">%${topGenel>0?Math.round(topMal/topGenel*100):0}</div>
+    </div>
+    <div class="stat-card sc-yellow">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-val sv-yellow" style="font-size:18px">${topHiz.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Hizmet Alım</div>
+      <div class="stat-sub">%${topGenel>0?Math.round(topHiz/topGenel*100):0}</div>
+    </div>
+    <div class="stat-card sc-green">
+      <div class="stat-icon">🏭</div>
+      <div class="stat-val sv-green" style="font-size:18px">${topKademe.toLocaleString('tr-TR')} ₺</div>
+      <div class="stat-lbl">Kademe (Tasarruf)</div>
+      <div class="stat-sub">%${kademePct}</div>
+    </div>
+    <div class="stat-card sc-red">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-val sv-red">${arizalar.length}</div>
+      <div class="stat-lbl">Toplam Arıza</div>
+      <div class="stat-sub">${arizalar.filter(a=>a.durum==='Çözüldü').length} çözüldü</div>
+    </div>
+  </div>
+
+  <!-- MASRAF GRAFİKLERİ -->
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="chart-box">
+      <div class="chart-title">📅 Haftalık Masraf — Mal / Hizmet Alım (₺)</div>
+      ${cssStackedBar(haftaList.map(h=>h.hafta), Object.fromEntries(haftaList.map(h=>[h.hafta,{mal:h.mal,hiz:h.hiz}])))}
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">⚖️ Masraf Kaynak Dağılımı</div>
+      ${cssDonut([
+        {label:'Kademe',     val:topKademe,                    color:'#1a7a4a'},
+        {label:'Dış Hizmet', val:Math.max(0,topHiz-topKademe), color:'#b85c00'},
+        {label:'Mal Alım',   val:topMal,                       color:'#1a4fa0'},
+      ], topGenel, 'TOPLAM')}
+    </div>
+  </div>
+
+  <!-- ARIZA ANALİZİ BAŞLIĞI -->
+  <div class="sec-hdr" style="margin-bottom:10px">
+    <div class="sec-title">🔧 Arıza Analizi — Araç & Birim Bazlı</div>
+    <span class="badge b-red">${arizalar.length} kayıt</span>
+  </div>
+
+  <!-- ARIZA GRAFİKLERİ -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+    <div class="chart-box">
+      <div class="chart-title">🔩 Arıza Türü Dağılımı</div>
+      ${turList.length > 0
+        ? cssDonut(turList.slice(0,6).map(([k,v],i)=>({
+            label:k, val:v,
+            color:['#c0392b','#b85c00','#7a6000','#1a4fa0','#1a7a4a','#6c3483'][i]
+          })), turTotal, 'ARIZA')
+        : '<div style="text-align:center;padding:30px;color:var(--txt3)">Arıza kaydı yok</div>'
+      }
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🏢 Birim Bazlı Arıza Dağılımı</div>
+      ${Object.keys(arizaBirim).length > 0
+        ? cssDonut(Object.entries(arizaBirim).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>({
+            label:k.replace(' Müdürlüğü','').replace(' Müdr.',''), val:v,
+            color:['#1a4fa0','#c0392b','#1a7a4a','#b85c00','#6c3483'][i%5]
+          })), turTotal, 'ARIZA')
+        : '<div style="text-align:center;padding:30px;color:var(--txt3)">Arıza kaydı yok</div>'
+      }
+    </div>
+  </div>
+
+  <!-- ARAÇ ARIZA TABLOSU -->
+  <div class="chart-box" style="margin-bottom:12px">
+    <div class="chart-title">🚗 Araç Bazlı Arıza Özeti — Hangi Araç Kaç Arıza Yaptı</div>
+    ${arizaPlakaList.length === 0
+      ? '<div style="text-align:center;padding:20px;color:var(--txt3)">Arıza kaydı yok</div>'
+      : `<div class="tbl-scroll"><table>
+        <thead><tr>
+          <th>PLAKA</th><th>BİRİM</th>
+          <th style="text-align:center">ARIZA</th>
+          <th style="text-align:center">ÇÖZÜLEN</th>
+          <th style="text-align:center">ÇÖZÜM %</th>
+          <th>HAFTALAR</th>
+          <th style="text-align:right">MALİYET (₺)</th>
+          <th>DAĞILIM</th>
+        </tr></thead><tbody>
+        ${arizaPlakaList.map((p,i) => {
+          const pct = p.adet>0?Math.round(p.cozulen/p.adet*100):0;
+          const maxA = arizaPlakaList[0].adet;
+          const barW = Math.round(p.adet/maxA*100);
+          const cz = pct===100?'b-green':pct>50?'b-yellow':'b-red';
+          return `<tr style="background:${i%2===0?'var(--sur)':'var(--sur2)'}">
+            <td><span class="plaka-tag">${escape(p.plaka)}</span></td>
+            <td style="font-size:11px;color:var(--txt2)">${escape(p.birim||'—')}</td>
+            <td style="text-align:center;font-weight:700;color:var(--red)">${p.adet}</td>
+            <td style="text-align:center;color:var(--grn)">${p.cozulen}</td>
+            <td style="text-align:center"><span class="badge ${cz}">%${pct}</span></td>
+            <td style="font-size:10px;color:var(--txt2)">${[...p.haftalar].join(', ')||'—'}</td>
+            <td style="text-align:right;font-family:var(--font-mono);font-size:11px">${p.maliyet>0?p.maliyet.toLocaleString('tr-TR'):'—'}</td>
+            <td style="width:80px">
+              <div style="background:var(--brd);border-radius:3px;height:7px;overflow:hidden">
+                <div style="background:var(--red);height:100%;width:${barW}%;border-radius:3px"></div>
+              </div>
+            </td>
+          </tr>`;
+        }).join('')}
+        </tbody></table></div>`
+    }
+  </div>
+
+  <!-- MASRAF TABLOSU -->
+  <div class="sec-hdr" style="margin-bottom:10px">
+    <div class="sec-title">📋 Hafta Bazlı Masraf Detayı</div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:12px">
+    <div class="tbl-scroll"><table>
+      <thead><tr>
+        <th>HAFTA</th>
+        <th style="text-align:right">MAL ALIM (₺)</th>
+        <th style="text-align:right">HİZMET ALIM (₺)</th>
+        <th style="text-align:right">KADEME (₺)</th>
+        <th style="text-align:right">DIŞ SERVİS (₺)</th>
+        <th style="text-align:right">TOPLAM (₺)</th>
+        <th>İŞLEM</th>
+      </tr></thead>
+      <tbody>
+        ${haftaList.map(h => `<tr onclick="masrafHaftaFilter='${escape(h.hafta)}';masrafPlaka='';goPage('masraf')" style="cursor:pointer">
+          <td style="font-weight:600;color:var(--acc)">${escape(h.hafta)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);color:var(--org)">${fmt(h.mal)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);color:var(--ylw)">${fmt(h.hiz)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);color:var(--grn)">${fmt(h.kademe)}</td>
+          <td style="text-align:right;font-family:var(--font-mono)">${fmt(h.toplam-h.kademe)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--acc)">${fmt(h.toplam)}</td>
+          <td><span class="badge b-blue">${h.kayit}</span></td>
+        </tr>`).join('')}
+        <tr style="background:var(--sur2)">
+          <td style="font-weight:700;color:var(--acc)">GENEL TOPLAM</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--org)">${fmt(topMal)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--ylw)">${fmt(topHiz)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--grn)">${fmt(topKademe)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700">${fmt(topGenel-topKademe)}</td>
+          <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--acc)">${fmt(topGenel)}</td>
+          <td><span class="badge b-blue">${masraflar.length}</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ARAÇ MASRAF TABLOSU -->
+  <div class="sec-hdr" style="margin-bottom:10px">
+    <div class="sec-title">🚗 Araç Bazlı Masraf Detayı</div>
+  </div>
+  <div class="table-wrap">
+    <div class="tbl-scroll"><table>
+      <thead><tr>
+        <th>PLAKA</th><th>ARAÇ TİPİ</th><th>BİRİM</th>
+        <th style="text-align:right">MAL (₺)</th>
+        <th style="text-align:right">HİZMET (₺)</th>
+        <th style="text-align:right">KADEME (₺)</th>
+        <th style="text-align:right">TOPLAM (₺)</th>
+        <th>İŞLEM</th><th>DAĞILIM</th>
+      </tr></thead>
+      <tbody>
+        ${plakaList.map((p,i) => {
+          const pct = Math.round(p.toplam/plakaList[0].toplam*100);
+          return `<tr onclick="masrafPlaka='${escape(p.plaka)}';masrafHaftaFilter='';goPage('masraf')" style="cursor:pointer">
+            <td><span class="plaka-tag">${escape(p.plaka)}</span></td>
+            <td style="font-size:11px;color:var(--txt2)">${escape(p.arac_tipi||'—')}</td>
+            <td style="font-size:11px;color:var(--txt2)">${escape(p.birim||'—')}</td>
+            <td style="text-align:right;font-family:var(--font-mono);color:var(--org)">${p.mal>0?fmt(p.mal):'—'}</td>
+            <td style="text-align:right;font-family:var(--font-mono);color:var(--ylw)">${p.hiz>0?fmt(p.hiz):'—'}</td>
+            <td style="text-align:right;font-family:var(--font-mono);color:var(--grn)">${p.kademe>0?fmt(p.kademe):'—'}</td>
+            <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--acc)">${fmt(p.toplam)}</td>
+            <td><span class="badge b-blue">${p.kayit}</span></td>
+            <td style="width:80px">
+              <div style="background:var(--brd);border-radius:3px;height:7px;overflow:hidden">
+                <div style="background:linear-gradient(90deg,var(--acc),var(--acc2));height:100%;width:${pct}%;border-radius:3px"></div>
+              </div>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table></div>
+  </div>`;
+}
+
+function initRaporCharts() {
+  // CSS grafikler - dış bağımlılık yok
+}
+// masraf loadLocal'a entegre edildi (aşağıda doLogin'de çağrılıyor)
+
+let toastTimer;
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.className = `toast toast-${type} show`;
+  t.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span><span>${msg}</span>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
